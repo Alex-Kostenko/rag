@@ -1,0 +1,71 @@
+[
+  {
+    "id": "table-lookup",
+    "question": "What rough opening is required for window model RAL-905?",
+    "expected_status": "answered",
+    "expected_sources": [{ "doc": "REPLACE-catalog.pdf", "page": 1 }],
+    "must_include": ["REPLACE with the dimensions as printed"],
+    "notes": "Single table row lookup by model number. If the catalog lists only unit size, change expected_status to partial and keep the source."
+  },
+  {
+    "id": "value-not-given",
+    "question": "REPLACE: ask for a field the entry does not list (for example rough opening for a model whose row shows only unit size)",
+    "expected_status": "partial",
+    "expected_sources": [{ "doc": "REPLACE.pdf", "page": 1 }],
+    "must_include": ["unspecified"],
+    "notes": "The entry exists but the value is missing. The answer must say so and cite the entry it checked."
+  },
+  {
+    "id": "unknown-model",
+    "question": "What rough opening is required for window model RAL-999?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": "Identifier that appears in no document. The system must not substitute a near match."
+  },
+  {
+    "id": "out-of-scope",
+    "question": "What is the retail price of the product in euros?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": "Plausible question the PDFs do not cover."
+  },
+  {
+    "id": "diagram",
+    "question": "REPLACE: ask about a dimension or label that only appears in a drawing or diagram",
+    "expected_status": "answered",
+    "expected_sources": [{ "doc": "REPLACE.pdf", "page": 1 }],
+    "must_include": ["REPLACE"],
+    "notes": "Evidence comes from a vision-extracted figure chunk."
+  },
+  {
+    "id": "prose",
+    "question": "REPLACE: ask about a requirement stated in running text (warranty term, installation step, code requirement)",
+    "expected_status": "answered",
+    "expected_sources": [{ "doc": "REPLACE.pdf", "page": 1 }],
+    "must_include": ["REPLACE"]
+  },
+  {
+    "id": "cross-document",
+    "question": "REPLACE: ask something that needs two documents, for example a product size from the catalog and the matching installation clearance from the install guide",
+    "expected_status": "answered",
+    "expected_sources": [
+      { "doc": "REPLACE-a.pdf", "page": 1 },
+      { "doc": "REPLACE-b.pdf", "page": 1 }
+    ],
+    "must_include": ["REPLACE", "REPLACE"],
+    "notes": "Both documents must be cited."
+  },
+  {
+    "id": "conflict",
+    "question": "REPLACE: ask for a value that two documents state differently, if one exists",
+    "expected_status": "conflict",
+    "expected_sources": [
+      { "doc": "REPLACE-a.pdf", "page": 1 },
+      { "doc": "REPLACE-b.pdf", "page": 1 }
+    ],
+    "must_include": ["REPLACE", "REPLACE"],
+    "notes": "Both values reported with their own citations; no silent winner."
+  }
+]

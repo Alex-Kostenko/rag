@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Generated at runtime: vision extraction cache
+.cache/
+
+# Evaluation output: keep the two human-readable deliverables, ignore the raw dump
+results/*
+!results/answers.md
+!results/eval-report.md
+
+# Test and build artifacts
+coverage/
+*.tsbuildinfo
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json
