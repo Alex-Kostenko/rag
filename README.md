@@ -77,6 +77,7 @@ Every claim is checked without a model after the answer is drafted: the quote mu
 | `FALLBACK_MODEL` | empty | Optional `--fallback-model` |
 | `QA_MODEL` / `ENRICH_MODEL` | `claude-opus-5-5` | Models for answering and for reading tables and drawings (any `--model` value, aliases like `sonnet` work) |
 | `QA_EFFORT` / `ENRICH_EFFORT` | `high` / `medium` | Reasoning effort |
+| `AGG_MAX_DOC_CHARS` | `48000` | Counting and "list all" questions send every page of the named document up to this size; larger documents rely on their `document_summary` chunk |
 | `EMBED_MODEL` | `Xenova/multilingual-e5-small` | Local multilingual embedding model (384 dimensions); changing it re-indexes on the next `npm run ingest` |
 | `RERANK_MODEL` | `Xenova/bge-reranker-base` | Local cross-encoder that reorders the candidates; empty disables reranking |
 | `CANDIDATES` | `25` | Fused hybrid-search hits handed to the reranker |

@@ -15,7 +15,8 @@ export function formatCitation(c: Citation): string {
       ? ` (read from page image${c.textAgreement === null ? "" : `, ${Math.round(c.textAgreement * 100)}% of numbers match text layer`})`
       : "";
   const quote = c.quote ? `: "${c.quote}"` : "";
-  return `[${c.evidenceId}] ${c.doc}, p. ${c.page}, ${c.kind} "${c.label}"${method}${quote}`;
+  const where = c.kind === "document_summary" ? "all pages" : `p. ${c.page}`;
+  return `[${c.evidenceId}] ${c.doc}, ${where}, ${c.kind} "${c.label}"${method}${quote}`;
 }
 
 function uniqueCitations(answer: FinalAnswer): Citation[] {

@@ -21,6 +21,8 @@ const EnvSchema = z.object({
   /** Evidence blocks passed to the LLM. */
   TOP_K: z.coerce.number().int().min(1).max(50).default(10),
   MAX_PER_DOC: z.coerce.number().int().min(1).max(50).default(6),
+  /** Counting / "list all" questions: send every page of the named document when it is at most this long (about 20k tokens). */
+  AGG_MAX_DOC_CHARS: z.coerce.number().int().min(0).default(48000),
 });
 
 export type Config = Readonly<z.infer<typeof EnvSchema>>;
@@ -35,7 +37,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 }
 
 export const EMBED_DIM = 384;
-export const INDEX_VERSION = 2;
+export const INDEX_VERSION = 3;
 export const PASSAGE_MAX_CHARS = 1200;
 export const TABLE_ROWS_PER_CHUNK = 4;
 export const PAGE_CHUNK_MAX_CHARS = 6000;

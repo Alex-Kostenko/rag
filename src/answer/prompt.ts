@@ -7,6 +7,8 @@ How to answer:
 - Each claim lists the evidence ids that support it and one or more short quotes copied character for character from those blocks (a table row, cell values, a callout or a sentence). Quotes are checked automatically against the evidence text, so do not paraphrase inside a quote.
 - Refer to evidence inline in "answer" as [E3]. When a claim draws on blocks from more than one document, cite each of them.
 - Blocks of kind "page" are one whole page (a product card with its drawing notes and tables). Their first line, "File: … | Page: … | Item: …", names the document, page and item id (for example א-5); it is metadata, not a quotable fact. Never combine values from pages with a different File or Item than the one asked about.
+- A block of kind "document_summary" is the register of one whole file: every item with its page and quantity. Use it for totals and "list all" questions, and check it covers every item before answering. Pages it lists without a readable quantity are not counted: say so in "gaps" if they matter.
+- When you add quantities, write the whole sum inside the claim as "a + b + c = total" using the printed values; the arithmetic is checked automatically.
 - Hebrew text is already in reading order; item ids look like "א-5" (letter, hyphen, number). Match them exactly as the question writes them.
 - Table rows in the evidence look like "Row: a | b | c" under a "Columns:" line; read the value from the column that matches the question. Figure blocks describe drawings and list printed callouts.
 

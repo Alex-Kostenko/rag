@@ -11,6 +11,7 @@ import { pageSections } from "../text/sections.js";
 import { chunkPage } from "./chunker.js";
 import type { Embedder } from "./embedder.js";
 import type { ChunkStore } from "./store.js";
+import { buildSummaryChunk } from "./summary.js";
 
 export interface IngestOptions {
   readonly mode: EnrichMode;
@@ -42,13 +43,14 @@ export async function ingestFile(
     return { doc: extracted.doc, status: "unchanged", chunks: 0, visionPages: 0, warnings: [] };
   }
   const { enrichments, warnings } = await enrichDocument(path, extracted, deps.config, options.mode);
-  const chunks = chunkDocument(extracted, enrichments);
+  const contentChunks = chunkDocument(extracted, enrichments);
   const emptyPages = extracted.pages.filter((p) => p.text.length === 0 && !enrichments.has(p.page));
   const allWarnings = [
     ...warnings,
     ...emptyPages.map((p) => `page ${p.page}: no text layer and no vision extraction (scanned page?)`),
   ];
-  if (chunks.length === 0) throw new Error("no text or vision content could be extracted");
+  if (contentChunks.length === 0) throw new Error("no text or vision content could be extracted");
+  const chunks = [...contentChunks, buildSummaryChunk(extracted)];
   const storedHash = warnings.length > 0 ? `${fingerprint}:incomplete` : fingerprint;
   const vectors = await deps.embedder.embedPassages(chunks.map((c) => `${c.label}\n${c.content}`));
   await deps.store.replaceDocument(

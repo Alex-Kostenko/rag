@@ -161,6 +161,37 @@ export class ChunkStore {
     return rows.map((r) => toScored(r).chunk);
   }
 
+  async documentSummaries(docs: readonly string[]): Promise<StoredChunk[]> {
+    const { rows } = await this.pool.query<ChunkRow>(
+      `SELECT ${SELECT_COLUMNS}, 0::real AS score FROM chunks WHERE doc = ANY($1::text[]) AND kind = 'document_summary' ORDER BY doc`,
+      [docs],
+    );
+    return rows.map((r) => toScored(r).chunk);
+  }
+
+  /** All page chunks of the documents; `complete` is false when some page was too long to have one. */
+  async documentPages(docs: readonly string[]): Promise<{ complete: boolean; pages: StoredChunk[] }> {
+    const [{ rows }, expected] = await Promise.all([
+      this.pool.query<ChunkRow>(
+        `SELECT ${SELECT_COLUMNS}, 0::real AS score FROM chunks WHERE doc = ANY($1::text[]) AND kind = 'page' ORDER BY doc, page`,
+        [docs],
+      ),
+      this.pool.query<{ total: number }>("SELECT coalesce(sum(page_count), 0)::int AS total FROM documents WHERE doc = ANY($1::text[])", [docs]),
+    ]);
+    return { complete: rows.length === expected.rows[0].total, pages: rows.map((r) => toScored(r).chunk) };
+  }
+
+  /** Page chunks naming a product, whatever its spacing, dots, dashes or quotes (`key` is letters only). */
+  async pagesMentioning(key: string, limit: number): Promise<StoredChunk[]> {
+    const { rows } = await this.pool.query<ChunkRow>(
+      `SELECT ${SELECT_COLUMNS}, 0::real AS score FROM chunks
+        WHERE kind = 'page' AND regexp_replace(lower(content), '[^a-z]+', '', 'g') LIKE '%' || $1 || '%'
+        ORDER BY doc, page LIMIT $2`,
+      [key, limit],
+    );
+    return rows.map((r) => toScored(r).chunk);
+  }
+
   async presentIdentifiers(identifiers: readonly string[]): Promise<Set<string>> {
     if (identifiers.length === 0) return new Set();
     const { rows } = await this.pool.query<{ id: string }>(

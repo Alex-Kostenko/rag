@@ -24,6 +24,17 @@ export function numberPresent(num: string, content: string): boolean {
   return containsNumber(canonical(content), num);
 }
 
+const SUM_RE = /(\d+(?:\s*\+\s*\d+)+)\s*=\s*(\d+)/g;
+
+/** Totals the claim computes itself: accepted only when the sum is right and every addend is in the evidence. */
+export function verifiedSums(statement: string, content: string): Set<string> {
+  const sums = [...statement.matchAll(SUM_RE)].filter(([, terms, total]) => {
+    const addends = terms.split("+").map((t) => t.trim());
+    return addends.every((a) => numberPresent(a, content)) && addends.reduce((s, a) => s + Number(a), 0) === Number(total);
+  });
+  return new Set(sums.map((m) => m[2]));
+}
+
 function citationFor(e: Evidence, quote: string | null): Citation {
   return {
     evidenceId: e.id,
@@ -52,7 +63,8 @@ export function verifyClaim(
     citationFor(e, quoteResults.find((r) => r.source?.id === e.id)?.quote ?? null),
   );
   const citedText = cited.map((e) => stripContextHeader(e.content)).join("\n");
-  const missingNumbers = extractNumbers(claim.statement).filter((n) => !numberPresent(n, citedText));
+  const computed = verifiedSums(claim.statement, citedText);
+  const missingNumbers = extractNumbers(claim.statement).filter((n) => !computed.has(n) && !numberPresent(n, citedText));
   const issues = [
     ...(cited.length === 0 ? ["cites no evidence that was retrieved"] : []),
     ...unknownIds.map((id) => `unknown evidence id ${id}`),
