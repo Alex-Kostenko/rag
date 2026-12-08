@@ -1,3 +1,4 @@
+import { stripContextHeader } from "../index/page-chunk.js";
 import { containsNumber, extractNumbers, normalizeForMatch } from "../text/identifiers.js";
 import type { Evidence } from "../types.js";
 import type { Citation, DraftAnswer, FinalAnswer, FinalStatus, VerifiedClaim, VerifiedConflict } from "./schema.js";
@@ -46,11 +47,11 @@ export function verifyClaim(
 ): VerifiedClaim {
   const cited = resolve(claim.evidence_ids, byId);
   const unknownIds = claim.evidence_ids.filter((id) => !byId.has(id));
-  const quoteResults = claim.quotes.map((quote) => ({ quote, source: cited.find((e) => quoteMatches(quote, e.content)) }));
+  const quoteResults = claim.quotes.map((quote) => ({ quote, source: cited.find((e) => quoteMatches(quote, stripContextHeader(e.content))) }));
   const citations = cited.map((e) =>
     citationFor(e, quoteResults.find((r) => r.source?.id === e.id)?.quote ?? null),
   );
-  const citedText = cited.map((e) => e.content).join("\n");
+  const citedText = cited.map((e) => stripContextHeader(e.content)).join("\n");
   const missingNumbers = extractNumbers(claim.statement).filter((n) => !numberPresent(n, citedText));
   const issues = [
     ...(cited.length === 0 ? ["cites no evidence that was retrieved"] : []),
@@ -79,7 +80,7 @@ function conflictIssues(draft: DraftAnswer, byId: ReadonlyMap<string, Evidence>)
     c.positions.flatMap((p) => {
       const cited = resolve(p.evidence_ids, byId);
       if (cited.length === 0) return [`Could not verify conflicting value "${p.value}" for ${c.topic}: no valid citation`];
-      const text = cited.map((e) => e.content).join("\n");
+      const text = cited.map((e) => stripContextHeader(e.content)).join("\n");
       const missing = extractNumbers(p.value).filter((n) => !numberPresent(n, text));
       return missing.length === 0
         ? []

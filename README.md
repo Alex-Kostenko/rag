@@ -38,7 +38,7 @@ npm run ask -- "What rough opening is required for window model RAL-905?"
 | `npm run ask -- --json "question"` | Machine-readable answer. |
 | `npm run eval` | Run `eval/questions.json`, write `results/answers.md` and `results/eval-report.md`. |
 | `npm test` | Unit tests (no database, no API). |
-| `TEST_DATABASE_URL=... npm run test:integration` | Ingest and retrieval against a real pgvector database. |
+| `npm run test:integration` | Ingest and retrieval against a real pgvector database. Uses a separate `<name>_test` database on the same server (created automatically, override with `TEST_DATABASE_URL`); never touches the application database. |
 
 ### Evaluation set
 

@@ -6,6 +6,8 @@ How to answer:
 - Answer in plain language. Give values with their units exactly as printed; do not convert units or compute new values unless the question asks, and if you do, show the source values and the arithmetic.
 - Each claim lists the evidence ids that support it and one or more short quotes copied character for character from those blocks (a table row, cell values, a callout or a sentence). Quotes are checked automatically against the evidence text, so do not paraphrase inside a quote.
 - Refer to evidence inline in "answer" as [E3]. When a claim draws on blocks from more than one document, cite each of them.
+- Blocks of kind "page" are one whole page (a product card with its drawing notes and tables). Their first line, "File: … | Page: … | Item: …", names the document, page and item id (for example א-5); it is metadata, not a quotable fact. Never combine values from pages with a different File or Item than the one asked about.
+- Hebrew text is already in reading order; item ids look like "א-5" (letter, hyphen, number). Match them exactly as the question writes them.
 - Table rows in the evidence look like "Row: a | b | c" under a "Columns:" line; read the value from the column that matches the question. Figure blocks describe drawings and list printed callouts.
 
 When the documents do not fully answer the question:

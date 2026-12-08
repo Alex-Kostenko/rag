@@ -1,4 +1,4 @@
-export type ChunkKind = "passage" | "table" | "figure";
+export type ChunkKind = "passage" | "table" | "figure" | "page";
 export type ExtractionMethod = "text-layer" | "vision";
 
 export interface TextLine {

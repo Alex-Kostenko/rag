@@ -3,7 +3,7 @@ import type { Embedder } from "../index/embedder.js";
 import type { ChunkStore } from "../index/store.js";
 import { extractIdentifiers } from "../text/identifiers.js";
 import type { RetrievalResult } from "../types.js";
-import { missingIdentifiers, reciprocalRankFusion, selectEvidence } from "./fuse.js";
+import { missingIdentifiers, promoteToPages, reciprocalRankFusion, selectEvidence } from "./fuse.js";
 
 const VECTOR_WEIGHT = 1;
 const KEYWORD_WEIGHT = 1;
@@ -25,8 +25,10 @@ export async function retrieve(
     { name: "keyword", weight: KEYWORD_WEIGHT, hits: keywordHits },
     { name: "identifier", weight: IDENTIFIER_WEIGHT, hits: identifierHits },
   ]);
+  const pages = [...new Map(fused.filter((f) => f.chunk.kind !== "page").map((f) => [`${f.chunk.doc}\u0000${f.chunk.page}`, { doc: f.chunk.doc, page: f.chunk.page }])).values()];
+  const promoted = promoteToPages(fused, await deps.store.pageChunks(pages));
   return {
-    evidence: selectEvidence(fused, deps.config.TOP_K, deps.config.MAX_PER_DOC),
+    evidence: selectEvidence(promoted, deps.config.TOP_K, deps.config.MAX_PER_DOC),
     queryIdentifiers,
     missingIdentifiers: missingIdentifiers(queryIdentifiers, present),
   };

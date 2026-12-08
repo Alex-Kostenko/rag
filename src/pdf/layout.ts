@@ -1,3 +1,5 @@
+import { isRtlLine, joinVisualItems } from "../text/bidi.js";
+import { normalizeItemIds } from "../text/identifiers.js";
 import type { TextLine } from "../types.js";
 
 export interface PositionedItem {
@@ -28,36 +30,42 @@ export function groupIntoLines(items: readonly PositionedItem[]): TextLine[] {
   return rows.map(toLine);
 }
 
-interface CellAcc {
-  readonly cells: readonly { text: string; start: number }[];
-  readonly prevEnd: number | null;
-}
-
 function toLine(row: readonly PositionedItem[]): TextLine {
   const ordered = [...row].sort((a, b) => a.x - b.x);
   const fontSize = Math.max(...ordered.map((i) => i.height));
-  const { cells } = ordered.reduce<CellAcc>(
-    (acc, item) => {
-      const gap = acc.prevEnd === null ? 0 : item.x - acc.prevEnd;
-      const isNewCell = acc.prevEnd !== null && gap > Math.max(item.height, 1) * CELL_GAP_RATIO;
-      const last = acc.cells.at(-1);
-      if (!last || isNewCell) {
-        return { cells: [...acc.cells, { text: item.str.trim(), start: item.x }], prevEnd: item.x + item.width };
-      }
-      const joiner = gap > 0.5 ? " " : "";
-      const merged = { ...last, text: `${last.text}${joiner}${item.str.trim()}` };
-      return { cells: [...acc.cells.slice(0, -1), merged], prevEnd: item.x + item.width };
-    },
-    { cells: [], prevEnd: null },
-  );
-  const kept = cells.map((c) => ({ ...c, text: collapseSpaces(c.text) })).filter((c) => c.text.length > 0);
-  return { y: ordered[0].y, cells: kept.map((c) => c.text), starts: kept.map((c) => c.start), fontSize };
+  const cells = splitIntoCells(ordered)
+    .map((items) => ({ text: collapseSpaces(joinVisualItems(items)), start: items[0].x }))
+    .filter((c) => c.text.length > 0);
+  const reading = isRtlLine(cells.map((c) => c.text).join(" ")) ? [...cells].reverse() : cells;
+  return {
+    y: ordered[0].y,
+    cells: reading.map((c) => normalizeItemIds(c.text)),
+    starts: reading.map((c) => c.start),
+    fontSize,
+  };
+}
+
+function splitIntoCells(ordered: readonly PositionedItem[]): PositionedItem[][] {
+  return ordered.reduce<PositionedItem[][]>((cells, item) => {
+    const lastCell = cells.at(-1);
+    const previous = lastCell?.at(-1);
+    const gap = previous ? item.x - (previous.x + previous.width) : 0;
+    const startsCell = previous !== undefined && gap > Math.max(item.height, 1) * CELL_GAP_RATIO;
+    if (!lastCell || startsCell) return [...cells, [item]];
+    return [...cells.slice(0, -1), [...lastCell, item]];
+  }, []);
+}
+
+function direction(starts: readonly number[]): number {
+  return starts.length < 2 ? 0 : Math.sign(starts[starts.length - 1] - starts[0]);
 }
 
 export function alignToHeader(header: TextLine, row: TextLine): string[] {
   const headerStarts = header.starts;
   const rowStarts = row.starts;
-  if (!headerStarts || !rowStarts || row.cells.length === header.cells.length) return [...row.cells];
+  if (!headerStarts || !rowStarts) return [...row.cells];
+  const sameOrder = direction(headerStarts) === direction(rowStarts) || row.cells.length < 2;
+  if (row.cells.length === header.cells.length && sameOrder) return [...row.cells];
   return row.cells.reduce<string[]>(
     (acc, cell, i) => {
       const column = nearestIndex(headerStarts, rowStarts[i]);

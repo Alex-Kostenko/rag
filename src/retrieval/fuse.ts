@@ -20,6 +20,20 @@ export function reciprocalRankFusion(lists: readonly RankedList[]): { chunk: Sto
   return [...scores.values()].sort((a, b) => b.score - a.score || a.chunk.chunkId - b.chunk.chunkId);
 }
 
+type Fused = { chunk: StoredChunk; score: number };
+
+/** Parent-document retrieval: a hit on any fragment of a page is answered with the whole page. */
+export function promoteToPages(fused: readonly Fused[], parents: readonly StoredChunk[]): Fused[] {
+  const pageKey = (c: StoredChunk): string => `${c.doc}\u0000${c.page}`;
+  const byPage = new Map(parents.map((p) => [pageKey(p), p]));
+  const merged = fused.reduce<Map<number, Fused>>((acc, { chunk, score }) => {
+    const target = chunk.kind === "page" ? chunk : (byPage.get(pageKey(chunk)) ?? chunk);
+    acc.set(target.chunkId, { chunk: target, score: (acc.get(target.chunkId)?.score ?? 0) + score });
+    return acc;
+  }, new Map());
+  return [...merged.values()].sort((a, b) => b.score - a.score || a.chunk.chunkId - b.chunk.chunkId);
+}
+
 export function selectEvidence(
   fused: readonly { chunk: StoredChunk; score: number }[],
   topK: number,

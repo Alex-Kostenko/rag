@@ -7,16 +7,18 @@ import { ingestFile, listPdfs } from "../../src/index/ingest.js";
 import { ChunkStore } from "../../src/index/store.js";
 import { retrieve } from "../../src/retrieval/retrieve.js";
 import { buildCatalogPdf } from "../fixtures.js";
+import { ensureTestDatabase, resolveTestDatabaseUrl } from "./test-db.js";
 
-const url = process.env.TEST_DATABASE_URL;
+const url = resolveTestDatabaseUrl();
 
-describe("ingest and retrieval against pgvector", { skip: url ? false : "TEST_DATABASE_URL is not set" }, () => {
-  const config = loadConfig({ DATABASE_URL: url, TOP_K: "5" });
+describe("ingest and retrieval against pgvector", { skip: url ? false : "neither TEST_DATABASE_URL nor DATABASE_URL is set" }, () => {
+  const config = loadConfig({ DATABASE_URL: url ?? undefined, TOP_K: "5" });
   let store: ChunkStore;
   let embedder: Embedder;
   let pdfPath: string;
 
   before(async () => {
+    await ensureTestDatabase(config.DATABASE_URL);
     store = ChunkStore.connect(config.DATABASE_URL);
     await store.init();
     embedder = await createEmbedder(config.EMBED_MODEL);
@@ -24,6 +26,7 @@ describe("ingest and retrieval against pgvector", { skip: url ? false : "TEST_DA
   });
 
   after(async () => {
+    await store.deleteDocument("catalog.pdf");
     await store.close();
   });
 
@@ -42,9 +45,11 @@ describe("ingest and retrieval against pgvector", { skip: url ? false : "TEST_DA
     const result = await retrieve("What rough opening is required for window model RAL-905?", { store, embedder, config });
     assert.deepEqual(result.queryIdentifiers, ["RAL905"]);
     assert.deepEqual(result.missingIdentifiers, []);
-    const table = result.evidence.find((e) => e.kind === "table" && e.content.includes("RAL-905"));
-    assert.ok(table, "expected the RAL-905 table chunk in the evidence");
-    assert.equal(table.page, 1);
+    const card = result.evidence.find((e) => e.content.includes("RAL-905"));
+    assert.ok(card, "expected the page holding RAL-905 in the evidence");
+    assert.equal(card.kind, "page");
+    assert.equal(card.page, 1);
+    assert.match(card.content, /^File: catalog\.pdf \| Page: 1\n/);
   });
 
   it("reports identifiers that do not exist in the corpus", async () => {
@@ -54,6 +59,6 @@ describe("ingest and retrieval against pgvector", { skip: url ? false : "TEST_DA
 
   it("finds prose by meaning through vector and keyword search", async () => {
     const result = await retrieve("How long is the glass seal covered?", { store, embedder, config });
-    assert.ok(result.evidence.some((e) => e.page === 2 && e.label === "Warranty"));
+    assert.ok(result.evidence.some((e) => e.page === 2 && /covered for 20 years/.test(e.content)));
   });
 });

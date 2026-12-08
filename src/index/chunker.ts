@@ -8,6 +8,7 @@ import {
   splitBlocks,
   type LineBlock,
 } from "../pdf/layout.js";
+import { buildPageChunk, pageItemId, withContextHeader } from "./page-chunk.js";
 import { containsNumber, extractIdentifiers, extractNumbers, normalizeForMatch } from "../text/identifiers.js";
 import type { Chunk, ExtractedPage, PageEnrichment, TextLine } from "../types.js";
 
@@ -30,7 +31,10 @@ export function chunkPage({ doc, page, enrichment }: ChunkInput): Chunk[] {
     return passageChunks(doc, page.page, block.lines, body, context);
   });
   const visionChunks = enrichment ? enrichmentChunks(doc, page, enrichment) : [];
-  return [...textChunks, ...visionChunks];
+  const fragments = [...textChunks, ...visionChunks];
+  const item = pageItemId(page.text);
+  const pageChunk = buildPageChunk(doc, page, fragments);
+  return [...(pageChunk ? [pageChunk] : []), ...fragments.map((c) => withContextHeader(c, item))];
 }
 
 const COVERAGE_THRESHOLD = 0.8;

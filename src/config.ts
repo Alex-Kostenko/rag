@@ -33,6 +33,7 @@ export const EMBED_DIM = 384;
 export const EMBED_QUERY_PREFIX = "Represent this sentence for searching relevant passages: ";
 export const PASSAGE_MAX_CHARS = 1200;
 export const TABLE_ROWS_PER_CHUNK = 4;
+export const PAGE_CHUNK_MAX_CHARS = 6000;
 export const RRF_K = 60;
 export const SEARCH_POOL = 40;
 

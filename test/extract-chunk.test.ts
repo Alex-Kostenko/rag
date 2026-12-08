@@ -37,7 +37,10 @@ describe("PDF extraction and chunking", () => {
 
   it("emits passage chunks with a heading label", () => {
     const chunks = chunkPage({ doc: doc.doc, page: doc.pages[1], enrichment: null });
-    assert.equal(chunks.length, 1);
+    assert.deepEqual(chunks.map((c) => c.kind), ["page", "passage"]);
+    assert.match(chunks[0].content, /^File: catalog\.pdf \| Page: 2\n/);
+    assert.ok(chunks.every((c) => c.content.startsWith("File: catalog.pdf | Page: 2")));
+    chunks.splice(0, 1);
     assert.equal(chunks[0].kind, "passage");
     assert.equal(chunks[0].label, "Warranty");
     assert.equal(chunks[0].page, 2);

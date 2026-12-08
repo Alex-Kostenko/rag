@@ -74,6 +74,10 @@ export class ChunkStore {
     return rows.map((r) => r.doc);
   }
 
+  async deleteDocument(doc: string): Promise<void> {
+    await this.pool.query("DELETE FROM documents WHERE doc = $1", [doc]);
+  }
+
   async replaceDocument(
     meta: { doc: string; sha256: string; pageCount: number },
     chunks: readonly Chunk[],
@@ -135,6 +139,18 @@ export class ChunkStore {
       [identifiers, limit],
     );
     return rows.map(toScored);
+  }
+
+  /** Parent documents: the full-page chunk of every (doc, page) pair, when the page fits in one chunk. */
+  async pageChunks(pages: readonly { doc: string; page: number }[]): Promise<StoredChunk[]> {
+    if (pages.length === 0) return [];
+    const { rows } = await this.pool.query<ChunkRow>(
+      `SELECT ${SELECT_COLUMNS.split(", ").map((c) => `c.${c}`).join(", ")}, 0::real AS score
+         FROM chunks c JOIN unnest($1::text[], $2::int[]) AS p(doc, page) ON c.doc = p.doc AND c.page = p.page
+        WHERE c.kind = 'page'`,
+      [pages.map((p) => p.doc), pages.map((p) => p.page)],
+    );
+    return rows.map((r) => toScored(r).chunk);
   }
 
   async presentIdentifiers(identifiers: readonly string[]): Promise<Set<string>> {
