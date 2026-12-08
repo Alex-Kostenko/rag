@@ -52,6 +52,8 @@ export interface Chunk {
   readonly page: number;
   readonly kind: ChunkKind;
   readonly label: string;
+  /** Heading of the document section the chunk belongs to ("4.1.3 גנרטור"), "" when unknown. */
+  readonly section: string;
   readonly content: string;
   readonly method: ExtractionMethod;
   readonly identifiers: readonly string[];

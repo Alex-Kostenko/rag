@@ -39,6 +39,7 @@ export function evidence(overrides: Partial<Evidence> = {}): Evidence {
     page: 4,
     kind: "table",
     label: "Table 2 Window sizes",
+    section: "",
     content: "Table 2 Window sizes\nColumns: Model | Width | Height | Rough opening\nRow: RAL-905 | 35 1/2 in | 47 1/2 in | 36 x 48 in",
     method: "text-layer",
     identifiers: ["RAL905"],

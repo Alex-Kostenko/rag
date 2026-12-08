@@ -1,0 +1,32 @@
+/**
+ * Keyword-search terms for Hebrew questions. Hebrew glues prefixes onto words (ה, ב, ל, ו, ...), so
+ * "הגנרטור" and "גנרטור" must match each other; stopwords are dropped so they do not match everything.
+ */
+const HEBREW_WORD_RE = /[א-ת]{2,}/g;
+const MIN_STEM = 3;
+const SINGLE_PREFIXES = ["ה", "ו", "ב", "כ", "ל", "מ", "ש"];
+const DOUBLE_PREFIXES = ["וה", "וב", "ול", "ומ", "וכ", "וש", "שה", "מה", "כש", "לה", "בה", "כה"];
+const STOPWORDS = new Set(
+  "מהו מהי מה של את על עם או גם כי לגביו לגבי זה זו הוא היא אשר איזה כמה האם איפה מתי למה איך כל לא יש אין הם הן אל מן עד".split(" "),
+);
+
+export interface KeywordTerms {
+  /** The question without Hebrew words, for the english-config search path. */
+  readonly latin: string;
+  readonly hebrew: readonly string[];
+}
+
+const isStopword = (word: string): boolean => STOPWORDS.has(word) || (word.startsWith("ו") && STOPWORDS.has(word.slice(1)));
+
+function stemOf(word: string): string {
+  const prefix = [...DOUBLE_PREFIXES, ...SINGLE_PREFIXES].find((p) => word.startsWith(p) && word.length - p.length >= MIN_STEM);
+  return prefix ? word.slice(prefix.length) : word;
+}
+
+const inflections = (stem: string): string[] => [stem, ...SINGLE_PREFIXES, ...DOUBLE_PREFIXES].map((p, i) => (i === 0 ? stem : p + stem));
+
+export function keywordTerms(question: string): KeywordTerms {
+  const words = (question.match(HEBREW_WORD_RE) ?? []).filter((w) => !isStopword(w));
+  const hebrew = [...new Set(words.flatMap((w) => [w, ...inflections(stemOf(w))]))];
+  return { latin: question.replace(HEBREW_WORD_RE, " ").replace(/\s+/g, " ").trim(), hebrew };
+}

@@ -13,8 +13,13 @@ const EnvSchema = z.object({
   ENRICH_MODEL: z.string().default("claude-opus-5-5"),
   QA_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("high"),
   ENRICH_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
-  EMBED_MODEL: z.string().default("Xenova/bge-small-en-v1.5"),
-  TOP_K: z.coerce.number().int().min(1).max(50).default(12),
+  EMBED_MODEL: z.string().default("Xenova/multilingual-e5-small"),
+  /** Cross-encoder that reorders the candidates; empty string disables reranking. */
+  RERANK_MODEL: z.string().default("Xenova/bge-reranker-base"),
+  /** Candidates taken from the fused hybrid search and handed to the reranker. */
+  CANDIDATES: z.coerce.number().int().min(1).max(100).default(25),
+  /** Evidence blocks passed to the LLM. */
+  TOP_K: z.coerce.number().int().min(1).max(50).default(10),
   MAX_PER_DOC: z.coerce.number().int().min(1).max(50).default(6),
 });
 
@@ -30,7 +35,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 }
 
 export const EMBED_DIM = 384;
-export const EMBED_QUERY_PREFIX = "Represent this sentence for searching relevant passages: ";
+export const INDEX_VERSION = 2;
 export const PASSAGE_MAX_CHARS = 1200;
 export const TABLE_ROWS_PER_CHUNK = 4;
 export const PAGE_CHUNK_MAX_CHARS = 6000;

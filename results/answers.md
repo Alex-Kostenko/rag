@@ -4,71 +4,89 @@
 
 ```text
 Q: What rough opening is required for window model RAL-905?
-Status: Answered
+Status: Not found in the documents
 
-The rough opening for window model RAL-905 is **36 x 48 in** [E2].
+I couldn't find a window model called "RAL-905" in any of the documents, so I can't give a rough opening for it. A search for "RAL905" found nothing.
 
-The same row in the catalog's window size table lists the unit as 35 1/2 in wide and 47 1/2 in high [E2].
+The closest match is RAL 9005, but that's a black finish colour, not a window model. In the aluminium window list it appears in the finish (גמר) row as "מק"ט RAL 9005 בגוון שחור" on six different windows, items א-4 through א-9 [E6][E7][E8][E9][E10][E11]. Each of those windows has its own rough opening, so the colour code doesn't point to a single size.
 
-The other documents mention "RAL 9005" and "RAL 7042" [E6, E7, E9, E10, E11, E3, E4]. Those are colour codes for finishes, not window models, so they have nothing to do with RAL-905.
+If you give me the item number of the window you mean (for example א-4), I can give you its rough opening.
 
 Sources:
-- [E2] catalog.pdf, p. 1, table "Table 2 Window sizes": "Row: RAL-905 | 35 1/2 in | 47 1/2 in | 36 x 48 in"
+- [E6] רשימת אלומיניום.pdf, p. 4, page "Page 4 (א-4)" (read from page image): "מק"ט RAL 9005 בגוון שחור"
+- [E7] רשימת אלומיניום.pdf, p. 5, page "Page 5 (א-5)" (read from page image)
+- [E8] רשימת אלומיניום.pdf, p. 6, page "Page 6 (א-6)" (read from page image)
+- [E9] רשימת אלומיניום.pdf, p. 7, page "Page 7 (א-7)" (read from page image)
+- [E10] רשימת אלומיניום.pdf, p. 8, page "Page 8 (א-8)" (read from page image)
+- [E11] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
 
 Claim check:
-- [verified] Window model RAL-905 requires a rough opening of 36 x 48 in.
-- [verified] RAL-905 is 35 1/2 in wide and 47 1/2 in high.
+- [verified] RAL 9005 (a near match, not the requested identifier) appears in the aluminium window list as a black finish code on items א-4 through א-9, not as a window model.
+
+Missing or unclear:
+- No window model or item called "RAL-905" (or "RAL905") was found in any document, so no rough opening can be given for it.
+- RAL 9005 is a near match, but it's a finish colour used on several windows (א-4 to א-9), so it doesn't identify one window or one rough opening.
 
 Entries checked:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series"
-- [E2] catalog.pdf, p. 1, table "Table 2 Window sizes"
-- [E3] pratim reshima merg.pdf, p. 7, passage "RAL 7042 | יקאבג. ןג"
-- [E4] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer)
-- [E6] רשימת אלומיניום.pdf, p. 1, passage "בגוון שחור RAL 9005 ט"מק | גמר"
-- [E7] רשימת אלומיניום.pdf, p. 7, passage "בגוון שחור RAL 9005 ט"מק | גמר"
-- [E9] רשימת אלומיניום.pdf, p. 10, passage "בגוון שחור RAL 9005 ט"מק | גמר"
-- [E10] רשימת אלומיניום.pdf, p. 11, passage "בגוון שחור RAL 9005 ט"מק | גמר"
-- [E11] רשימת אלומיניום.pdf, p. 12, passage "בגוון שחור RAL 9005 ט"מק | גמר"
+- [E1] pratim reshima merg.pdf, p. 6, page "Page 6" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image)
+- [E3] pratim reshima merg.pdf, p. 10, page "Page 10" (read from page image)
+- [E4] pratim reshima merg.pdf, p. 11, page "Page 11" (read from page image)
+- [E5] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 26, page "Page 26" (read from page image)
+- [E6] רשימת אלומיניום.pdf, p. 4, page "Page 4 (א-4)" (read from page image)
+- [E7] רשימת אלומיניום.pdf, p. 5, page "Page 5 (א-5)" (read from page image)
+- [E8] רשימת אלומיניום.pdf, p. 6, page "Page 6 (א-6)" (read from page image)
+- [E9] רשימת אלומיניום.pdf, p. 7, page "Page 7 (א-7)" (read from page image)
+- [E10] רשימת אלומיניום.pdf, p. 8, page "Page 8 (א-8)" (read from page image)
+- [E11] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
+- [E12] רשימת מסגרות.pdf, p. 1, page "Page 1" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
-- Exact-match search for identifier "RAL905" found matching entries.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Exact-match search for identifier "RAL905" found no occurrences in any document.
 ```
 
 ## value-not-given
 
 ```text
 Q: REPLACE: ask for a field the entry does not list (for example rough opening for a model whose row shows only unit size)
-Status: Partially answered
+Status: Not found in the documents
 
-The question text is an unfilled template ("REPLACE: ask for a field…"), so I answered its own example: the rough opening for a model whose row gives only the unit size. In the evidence, that is catalog model RAL-907.
+Your message seems to be an unfilled template: it starts with "REPLACE:" and doesn't name an item or a field, so there's nothing specific to look up. Tell me the item id (for example א-5 or מ-22) and the field you want, and I'll answer from the sheets.
 
-The RAL-907 entry exists, but it doesn't give a rough opening. That cell is printed as "-" [E1].
-
-What the RAL-907 entry does list [E1]:
-- Width: 47 1/2 in
-- Height: 71 1/2 in
-
-The two other models in the same table do have a rough opening: RAL-905 is 36 x 48 in and RAL-906 is 42 x 60 in [E1]. I haven't worked out a value for RAL-907 from those, because that would be a guess, not a printed value.
-
-If you meant a different item or field, please send the full question.
+Two notes that may help you write the question:
+- Rough opening is listed for these items. The window, metalwork and carpentry sheets give a rough opening (פתח בניה) row. Window א-5 shows "פתח בניה | 50w/80h" [E2], and door נ-2 shows "פתח בניה | 76w/210h" [E11]. Asking for the rough opening of one of these items wouldn't test a missing field.
+- Some sheets do leave fields blank. Entrance door א-11 has an entry, but its hardware (פרזול), details (פרטים) and notes (הערות) rows are empty [E4]. Those would be real examples of a field the entry doesn't list.
 
 Sources:
-- [E1] catalog.pdf, p. 1, table "Table 2 Window sizes": "RAL-907 | 47 1/2 in | 71 1/2 in | -"
+- [E2] רשימת אלומיניום.pdf, p. 5, page "Page 5 (א-5)" (read from page image): "Row: פתח בניה | 50w/80h"
+- [E4] רשימת אלומיניום.pdf, p. 11, page "Page 11 (א-11)" (read from page image): "Row: פרזול | "
+- [E11] רשימת נגרות.pdf, p. 1, page "Page 1" (read from page image): "Row: פתח בניה | 76w/210h"
 
 Claim check:
-- [verified] The RAL-907 entry in Table 2 lists width 47 1/2 in and height 71 1/2 in, and its rough opening cell is '-' (not given).
-- [verified] Other models in the same table do have rough openings: RAL-905 is 36 x 48 in and RAL-906 is 42 x 60 in.
+- [verified] Window א-5 lists a rough opening (פתח בניה) of 50w/80h.
+- [verified] Carpentry door נ-2 lists a rough opening (פתח בניה) of 76w/210h.
+- [verified] Entrance door א-11 has blank hardware (פרזול), details (פרטים) and notes (הערות) rows.
 
 Missing or unclear:
-- The question is an unfilled template placeholder; it was answered using its own example (rough opening for a model showing only unit size).
-- Rough opening for RAL-907 is not given in catalog.pdf Table 2 (cell shows '-').
+- The question is an unfilled template: it doesn't name an item id or a field, so no specific answer can be given.
 
 Entries checked:
-- [E1] catalog.pdf, p. 1, table "Table 2 Window sizes"
+- [E1] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 7, page "Page 7" (read from page image)
+- [E2] רשימת אלומיניום.pdf, p. 5, page "Page 5 (א-5)" (read from page image)
+- [E3] רשימת אלומיניום.pdf, p. 10, page "Page 10 (א-10)" (read from page image)
+- [E4] רשימת אלומיניום.pdf, p. 11, page "Page 11 (א-11)" (read from page image)
+- [E5] רשימת מסגרות.pdf, p. 5, page "Page 5" (read from page image)
+- [E6] רשימת מסגרות.pdf, p. 8, page "Page 8" (read from page image)
+- [E7] רשימת מסגרות.pdf, p. 17, page "Page 17" (read from page image)
+- [E8] רשימת מסגרות.pdf, p. 21, page "Page 21" (read from page image)
+- [E9] רשימת מסגרות.pdf, p. 22, page "Page 22" (read from page image)
+- [E10] רשימת מסגרות.pdf, p. 24, page "Page 24" (read from page image)
+- [E11] רשימת נגרות.pdf, p. 1, page "Page 1" (read from page image)
+- [E12] רשימת נגרות.pdf, p. 2, page "Page 2" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```
 
 ## unknown-model
@@ -77,40 +95,41 @@ Search notes:
 Q: What rough opening is required for window model RAL-999?
 Status: Not found in the documents
 
-I couldn't find a model RAL-999 in any of the documents, so I can't tell you its rough opening. A search for "RAL999" across all 7 documents found nothing.
+I couldn't find a window model called "RAL-999" in these documents, so I can't give a rough opening for it. A search for "RAL999" found nothing in any of the six documents.
 
-The closest entries are other models in the window sizes table of catalog.pdf [E2]. I'm not using them as a stand-in for RAL-999:
-- RAL-905: 35 1/2 in × 47 1/2 in, rough opening 36 x 48 in
-- RAL-906: 41 1/2 in × 59 1/2 in, rough opening 42 x 60 in
-- RAL-907: 47 1/2 in × 71 1/2 in, no rough opening given (the cell shows "-")
+The closest matches are RAL colour codes, not window models:
+- RAL 9005: the black frame colour (the "גמר" finish line) on aluminium windows א-4 to א-9. Window א-4 is one example [E6], and the rest are listed on [E7]–[E11]. Each of these windows has its own rough opening ("פתח בניה"), such as 200w/100h for א-4. That doesn't make any of them "RAL-999", so I haven't used their openings.
+- RAL 7024 appears on the pillar doors [E2] and the bench [E3], and RAL 7042 appears on the pergola [E1]. Neither of these is a window.
 
-Other "RAL" values in the documents are paint colours, not window models. These are RAL 9005 (black) in the aluminium list [E7, E10] and RAL 7042 on a pergola product sheet [E3].
-
-If you meant one of the RAL-905, RAL-906 or RAL-907 models, check the model number. The rough openings above are those models' own values.
+If you meant a specific window item number (such as א-4) or a colour (such as RAL 9005), tell me which one and I can give its rough opening.
 
 Sources:
-- [E2] catalog.pdf, p. 1, table "Table 2 Window sizes": "Row: RAL-905 | 35 1/2 in | 47 1/2 in | 36 x 48 in"
-- [E3] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer): "RAL 7042"
-- [E7] רשימת אלומיניום.pdf, p. 6, table "Untitled table (window specification)" (read from page image, 100% of numbers match text layer): "מק"ט RAL 9005 בגוון שחור"
-- [E10] רשימת אלומיניום.pdf, p. 9, table "Untitled table" (read from page image, 86% of numbers match text layer)
+- [E6] רשימת אלומיניום.pdf, p. 4, page "Page 4 (א-4)" (read from page image): "מק"ט RAL 9005 בגוון שחור"
 
 Claim check:
-- [NOT VERIFIED] The catalog's window sizes table lists models RAL-905, RAL-906 and RAL-907 (near matches only) but has no RAL-999. RAL-905 and RAL-906 have rough openings of 36 x 48 in and 42 x 60 in, and RAL-907's rough opening cell is blank ("-"). (value 999 does not appear in cited evidence)
-- [verified] Other RAL references in the documents are colour codes, not window model numbers.
+- [verified] The closest match, RAL 9005, is the black frame colour code on the aluminium windows, for example item א-4. It is not a window model.
+- [NOT VERIFIED] Window א-4, which uses the RAL 9005 finish, lists its own rough opening of 200w/100h. This is a different identifier and is not given as an answer for RAL-999. (value 999 does not appear in cited evidence)
 
 Missing or unclear:
-- No entry for window model RAL-999 was found in any document. An exact-match search for "RAL999" returned no results, so its rough opening is unknown.
-- Could not verify: "The catalog's window sizes table lists models RAL-905, RAL-906 and RAL-907 (near matches only) but has no RAL-999. RAL-905 and RAL-906 have rough openings of 36 x 48 in and 42 x 60 in, and RAL-907's rough opening cell is blank ("-")." (value 999 does not appear in cited evidence)
+- No window model 'RAL-999' (or 'RAL999') was found in any document, so its rough opening is not given anywhere.
+- Could not verify: "Window א-4, which uses the RAL 9005 finish, lists its own rough opening of 200w/100h. This is a different identifier and is not given as an answer for RAL-999." (value 999 does not appear in cited evidence)
 
 Entries checked:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series"
-- [E2] catalog.pdf, p. 1, table "Table 2 Window sizes"
-- [E3] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer)
-- [E7] רשימת אלומיניום.pdf, p. 6, table "Untitled table (window specification)" (read from page image, 100% of numbers match text layer)
-- [E10] רשימת אלומיניום.pdf, p. 9, table "Untitled table" (read from page image, 86% of numbers match text layer)
+- [E1] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 10, page "Page 10" (read from page image)
+- [E3] pratim reshima merg.pdf, p. 11, page "Page 11" (read from page image)
+- [E4] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 18, page "Page 18" (read from page image)
+- [E5] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 26, page "Page 26" (read from page image)
+- [E6] רשימת אלומיניום.pdf, p. 4, page "Page 4 (א-4)" (read from page image)
+- [E7] רשימת אלומיניום.pdf, p. 5, page "Page 5 (א-5)" (read from page image)
+- [E8] רשימת אלומיניום.pdf, p. 6, page "Page 6 (א-6)" (read from page image)
+- [E9] רשימת אלומיניום.pdf, p. 7, page "Page 7 (א-7)" (read from page image)
+- [E10] רשימת אלומיניום.pdf, p. 8, page "Page 8 (א-8)" (read from page image)
+- [E11] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
+- [E12] רשימת מסגרות.pdf, p. 1, page "Page 1" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 - Exact-match search for identifier "RAL999" found no occurrences in any document.
 ```
 
@@ -120,43 +139,43 @@ Search notes:
 Q: What is the retail price of the product in euros?
 Status: Not found in the documents
 
-None of the evidence gives a retail price in euros, or a price in any currency. The question also doesn't say which product it means.
+I couldn't find a retail price in euros, or in any other currency, anywhere in the documents provided. Your question also doesn't say which product you mean, and no single product page lists a price.
 
-- **Closest match:** the manufacturer's sheet for the square Toronto pergola (item no. 10-3424) [E1]. It gives the item number, materials (galvanized, oven-painted metal), colour (RAL 7042) and supplier contact details, but no price.
-- **Other documents:** the aluminium and metalwork schedules include the note "מחיר מטרה - לפי מפרט מחייב" ("target price – according to the binding specification"), a reference to tender 76/2022 [E4, E5, E6]. They don't list any price figure.
-- **Remaining blocks:** the RDS round silencer photos, the acoustic report cover page and the carpentry entries [E2, E3, E11, E12] contain no prices either.
+- **Pergola product sheet** (Toronto square pergola, catalog number 10-3424) [E1]: gives the catalog number, materials and colour (RAL 7042), but no price.
+- **Aluminium and metalwork schedules** (for example window א-6 [E6] and service door מ-19 [E11]): each sheet says "לפי מפרט מחייב - מחיר מטרה - מכרז מקוון מספר בש / 76/2022". That means "according to the binding specification – target price – online tender no. בש / 76/2022". It refers to a target price set through that tender, but no amount or currency is printed.
+- **Other documents checked:** the landscape details, the acoustic silencer brochure and the riser detail [E2, E3, E4, E5] contain no prices either.
 
-To get the price, you'd need a price list or quote, for example from the pergola supplier, whose contact details are on the sheet.
+If you tell me which product you mean, I can check its entry again. The price would most likely be in the tender documents for no. בש / 76/2022, which aren't among these files.
 
 Sources:
-- [E1] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer): "מק"ט | 10-3424"
-- [E4] רשימת אלומיניום.pdf, p. 12, passage "כניסה ראשית - קרקע | מיקום": "76/2022 / מכרז מקוון מספר בש - מחיר מטרה - לפי מפרט מחייב"
-- [E5] רשימת מסגרות.pdf, p. 9, passage "1 יחידות | כמות"
+- [E1] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image): "מק"ט | 10-3424"
+- [E6] רשימת אלומיניום.pdf, p. 6, page "Page 6 (א-6)" (read from page image): "לפי מפרט מחייב - מחיר מטרה - מכרז מקוון מספר בש / 76/2022"
+- [E11] רשימת מסגרות.pdf, p. 18, page "Page 18" (read from page image)
 
 Claim check:
-- [verified] The Toronto square pergola product sheet gives the item number, finish and colour, but no price.
-- [verified] The schedules mention a target price under tender 76/2022 but give no price value.
+- [verified] The Toronto square pergola product sheet gives a catalog number and specifications but no price.
+- [verified] The aluminium and metalwork schedule sheets refer to a target price under online tender בש / 76/2022, but print no price value.
 
 Missing or unclear:
-- No retail price, in euros or any other currency, appears in any evidence block.
-- The question does not say which product it refers to.
+- No retail price in euros (or any currency) appears in any evidence block.
+- The question does not say which product is meant.
+- The target price referred to under tender בש / 76/2022 has no value printed in the provided pages.
 
 Entries checked:
-- [E1] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer)
-- [E2] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, figure "Product photos – RDS round silencers (חנא)" (read from page image, 0% of numbers match text layer)
-- [E3] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 1, passage "בלתי נפרד מהמפרט האקוסטי והנחיות הבנייה"
-- [E4] רשימת אלומיניום.pdf, p. 12, passage "כניסה ראשית - קרקע | מיקום"
-- [E5] רשימת מסגרות.pdf, p. 9, passage "1 יחידות | כמות"
-- [E6] רשימת מסגרות.pdf, p. 15, passage "(א.ד) מונים | 1 יחידות | כמות"
-- [E7] רשימת מסגרות.pdf, p. 16, passage "(א.ד) ציבורי | 1 יחידות | כמות"
-- [E8] רשימת מסגרות.pdf, p. 19, passage "(א.ד) חשמל | 1 יחידות | כמות"
-- [E9] רשימת מסגרות.pdf, p. 21, passage "(א.ד) גז | 1 יחידות | כמות"
-- [E10] רשימת מסגרות.pdf, p. 22, passage "גז | 2 יחידות | כמות"
-- [E11] רשימת נגרות.pdf, p. 1, passage "דלת נגרות בכניסה לחדרי רחצה פנימיים בגוון עץ טבעי במילוי""
-- [E12] רשימת נגרות.pdf, p. 2, passage "+"
+- [E1] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 8, page "Page 8" (read from page image)
+- [E3] pratim reshima merg.pdf, p. 9, page "Page 9" (read from page image)
+- [E4] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, page "Page 18: 4.1.2.5 פתח כניסת האויר בפיתוח המגרשים והמרחק לדירה בקומת קרקע בבניין 8:" (read from page image)
+- [E5] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 18, page "Page 18" (read from page image)
+- [E6] רשימת אלומיניום.pdf, p. 6, page "Page 6 (א-6)" (read from page image)
+- [E7] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
+- [E8] רשימת אלומיניום.pdf, p. 10, page "Page 10 (א-10)" (read from page image)
+- [E9] רשימת אלומיניום.pdf, p. 12, page "Page 12 (א-12)" (read from page image)
+- [E10] רשימת מסגרות.pdf, p. 2, page "Page 2" (read from page image)
+- [E11] רשימת מסגרות.pdf, p. 18, page "Page 18" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```
 
 ## diagram
@@ -165,59 +184,46 @@ Search notes:
 Q: REPLACE: ask about a dimension or label that only appears in a drawing or diagram
 Status: Not found in the documents
 
-The question was never filled in. It still reads "REPLACE: ask about a dimension or label that only appears in a drawing or diagram", so there is nothing specific to answer. Tell me which drawing, item or value you're interested in and I'll answer it from the evidence.
+**Your question is still the template placeholder ("REPLACE: ask about a dimension or label that only appears in a drawing or diagram"), so there's nothing specific to answer.** Send me the item, detail or document you mean. Here are some values printed only on drawings in the provided pages that you could ask about:
 
-Meanwhile, these are the dimensions and labels that the evidence shows only on drawings:
-- Fixed galvanized-steel louvre (מ-14): drawn at 1:50, 70 wide and 50 high. No unit is printed [E9].
-- Fixed louver above the main entrance door: 210 wide by 50 high, at 1:50 [E10].
-- Stairwell louver: dimensioned 100 vertically and 100 horizontally, at 1:50 [E11].
-- Fence post anchor (cup drilling): the post goes 30 deep into the drilled cup. This is for a mesh-and-profile fence post 1.1 metres high [E2].
-- Palziv sheet, stage D: cut down to "10 מ״מ מעל פני ריצוף" (10 mm above the finished floor). A fill-thickness dimension of 12 is also shown [E4].
-- RDS round silencer: diameter 300–1800 mm as needed, and standard lengths of 1D or 2D [E3].
-- Air pipe (מ-2), cable pass-through pipe (מ-3) and modular passage: these drawings print no dimensions, only the scale 1:50 [E7, E8, E12].
+- **Fence-post anchoring detail ("עיגון בקידוח כוס")** in pratim reshima merg.pdf, page 6: the post sits 30 deep in the drilled cup. The caption says it's for a 1.1 m high mesh-and-profile fence post. The drawing doesn't give a unit for the 30. [E1]
+- **Safety railing "מעקה בטיחות - מיה"** on the same page: the panel is 305 long and 110 high, with no units printed. The profile callouts include "פרופיל 60/40/2.65" and "פרופיל 20/20/1.5". [E1]
+- **Pergola plan detail** in pratim reshima merg.pdf, page 8: one pergola is 250 × 250. The page works out 2.5*2.5=6.25 מ"ר for one pergola and 25.00 מ"ר for all four. [E2]
+- **Detail 3.7, acoustic treatment of the drain/sewage stack (קולטן/צמ״ג)** in "כל הפריטים הגאונים 6-8, חולון.pdf", page 23: it calls for 12.5 mm gypsum board and glass wool at 24 kg/m³. [E4]
 
-Several of these blocks were transcribed from page images and are slightly less reliable. For E1, only 33% of the numbers matched the text layer, and for E3 none did.
+These pages are all vision transcriptions, so their values are a bit less reliable than text-layer evidence.
 
 Sources:
-- [E2] pratim reshima merg.pdf, p. 6, figure "עיגון בקידוח כוס" (read from page image): "The embedment depth of the post in the drilled cup is dimensioned as 30."
-- [E3] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, figure "משתיק קול עגול דגם RDS – cutaway drawings" (read from page image, 0% of numbers match text layer): "קוטר המשתיק על פי הצורך (300-1800 מ"מ)."
-- [E4] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 5, figure "שלב ד׳" (read from page image, 50% of numbers match text layer): "10 מ״מ מעל פני ריצוף"
-- [E7] רשימת מסגרות.pdf, p. 2, figure "צינור אוויר "4 (מ- 2)" (read from page image, 100% of numbers match text layer): "No dimensions are printed on the drawing itself."
-- [E8] רשימת מסגרות.pdf, p. 3, figure "שרטוט – צינור למעבר כבילה ותשתית (מ- 3)" (read from page image, 100% of numbers match text layer): "No dimensions are shown."
-- [E9] רשימת מסגרות.pdf, p. 13, figure "רפפה ש.ע (מ-14) – שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer): "dimensioned 70 wide and 50 high"
-- [E10] רשימת מסגרות.pdf, p. 23, figure "שרטוט ק.מ 1:50 – רפפה לש.ע מעל דלת כניסה ראשית" (read from page image, 100% of numbers match text layer): "210 wide by 50 high"
-- [E11] רשימת מסגרות.pdf, p. 24, figure "שרטוט ק.מ 1:50 – רפפה לש.ע חדר מדרגות" (read from page image, 100% of numbers match text layer): "a vertical dimension of 100"
-- [E12] רשימת מסגרות.pdf, p. 25, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer): "No dimensions are printed."
+- [E1] pratim reshima merg.pdf, p. 6, page "Page 6" (read from page image): "The embedment depth of the post in the drilled cup is dimensioned as 30."
+- [E2] pratim reshima merg.pdf, p. 8, page "Page 8" (read from page image): "Plan view of a single square pergola measuring 250 by 250"
+- [E4] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 23, page "Page 23" (read from page image): "לוח גבס בעובי 12.5 מ״מ"
 
 Claim check:
-- [verified] The fixed galvanized-steel louvre (מ-14) drawing at 1:50 is dimensioned 70 wide and 50 high.
-- [verified] The fixed louver above the main entrance door is drawn 210 wide by 50 high.
-- [verified] The stairwell louver drawing shows a vertical dimension of 100 and a horizontal dimension of 100.
-- [verified] The cup-drilled anchor gives a post embedment depth of 30, for a 1.1 m high mesh-and-profile fence post.
-- [verified] In stage D the Palziv sheet is cut to 10 mm above the finished floor, and a dimension of 12 is shown.
-- [verified] The RDS round silencer diameter is 300-1800 mm as required, and its standard lengths are 1D or 2D.
-- [verified] The air pipe, cable pass-through and modular passage drawings print no dimensions.
+- [verified] The cup-drill anchoring detail gives an embedment depth of 30 (no unit printed) for a 1.1 m high mesh-and-profile fence post.
+- [NOT VERIFIED] The safety railing panel is dimensioned 305 long and 110 high, with profile callouts including 60/40/2.65 and 20/20/1.5. (value 60/40 does not appear in cited evidence; value 2.65 does not appear in cited evidence; value 20/20 does not appear in cited evidence; value 1.5 does not appear in cited evidence)
+- [verified] The pergola plan detail shows 250 by 250, giving 6.25 m² per pergola and 25.00 m² for four pergolas.
+- [verified] Detail 3.7 calls out 12.5 mm gypsum board and 24 kg/m³ glass wool around the stack.
 
 Missing or unclear:
-- The question is an unfilled template placeholder, so no specific item, drawing or dimension was asked about.
-- Units are not printed for the louver dimensions (E9, E10, E11) or for the anchor depth (E2).
+- The question is an unfilled template placeholder and does not name the item, drawing or dimension it is asking about.
+- Could not verify: "The safety railing panel is dimensioned 305 long and 110 high, with profile callouts including 60/40/2.65 and 20/20/1.5." (value 60/40 does not appear in cited evidence; value 2.65 does not appear in cited evidence; value 20/20 does not appear in cited evidence; value 1.5 does not appear in cited evidence)
 
 Entries checked:
-- [E1] pratim reshima merg.pdf, p. 4, figure "חיבור עם מדרכה" (read from page image, 33% of numbers match text layer)
-- [E2] pratim reshima merg.pdf, p. 6, figure "עיגון בקידוח כוס" (read from page image)
-- [E3] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, figure "משתיק קול עגול דגם RDS – cutaway drawings" (read from page image, 0% of numbers match text layer)
-- [E4] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 5, figure "שלב ד׳" (read from page image, 50% of numbers match text layer)
-- [E5] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 23, table "Untitled table (drawing title block)" (read from page image)
-- [E6] רשימת אלומיניום.pdf, p. 6, figure "Section – חלון דו כנפי" (read from page image, 100% of numbers match text layer)
-- [E7] רשימת מסגרות.pdf, p. 2, figure "צינור אוויר "4 (מ- 2)" (read from page image, 100% of numbers match text layer)
-- [E8] רשימת מסגרות.pdf, p. 3, figure "שרטוט – צינור למעבר כבילה ותשתית (מ- 3)" (read from page image, 100% of numbers match text layer)
-- [E9] רשימת מסגרות.pdf, p. 13, figure "רפפה ש.ע (מ-14) – שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer)
-- [E10] רשימת מסגרות.pdf, p. 23, figure "שרטוט ק.מ 1:50 – רפפה לש.ע מעל דלת כניסה ראשית" (read from page image, 100% of numbers match text layer)
-- [E11] רשימת מסגרות.pdf, p. 24, figure "שרטוט ק.מ 1:50 – רפפה לש.ע חדר מדרגות" (read from page image, 100% of numbers match text layer)
-- [E12] רשימת מסגרות.pdf, p. 25, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer)
+- [E1] pratim reshima merg.pdf, p. 6, page "Page 6" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 8, page "Page 8" (read from page image)
+- [E3] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, page "Page 18: 4.1.2.5 פתח כניסת האויר בפיתוח המגרשים והמרחק לדירה בקומת קרקע בבניין 8:" (read from page image)
+- [E4] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 23, page "Page 23" (read from page image)
+- [E5] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 32, page "Page 32" (read from page image)
+- [E6] רשימת אלומיניום.pdf, p. 12, page "Page 12 (א-12)" (read from page image)
+- [E7] רשימת מסגרות.pdf, p. 2, page "Page 2" (read from page image)
+- [E8] רשימת מסגרות.pdf, p. 8, page "Page 8" (read from page image)
+- [E9] רשימת מסגרות.pdf, p. 12, page "Page 12" (read from page image)
+- [E10] רשימת מסגרות.pdf, p. 23, page "Page 23" (read from page image)
+- [E11] רשימת מסגרות.pdf, p. 24, page "Page 24" (read from page image)
+- [E12] רשימת מסגרות.pdf, p. 25, page "Page 25" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```
 
 ## prose
@@ -226,110 +232,104 @@ Search notes:
 Q: REPLACE: ask about a requirement stated in running text (warranty term, installation step, code requirement)
 Status: Partially answered
 
-The question wasn't filled in: it still reads "REPLACE: ask about a requirement stated in running text (warranty term, installation step, code requirement)". Below are the requirements the documents state in running text for each example category. Tell me which one you meant and I'll narrow the answer.
+Your question is still the unfilled template text ("REPLACE: ask about a requirement stated in running text…"), so there is no specific item or requirement for me to look up. Below are the written requirements I found in the provided pages, so you can pick one. None of the pages gives a warranty term.
 
-**Warranty term (catalog.pdf):**
-- The Casement Window Series units "ship with low-E glass and a 20 year limited warranty" [E1].
-- Glass seal failure "is covered for 20 years from date of purchase" [E2]. The two pages agree.
+**Code requirement (acoustic report)**
+- The acoustic report says the zoning plan requires acoustic construction in the מר"מ 1 zone [E6].
+- The quoted plan text says building in that zone must follow the acoustic requirements in פרק ז' of תמא/2/4 [E6].
 
-**Installation step (catalog.pdf):**
-- The catalog only says to "Install per the instructions in the installation guide" [E1]. That guide isn't in the evidence, so no actual installation steps are available.
+**Installation requirement (acoustic details)**
+- Detail 2.11 says drain piping must not be anchored to the separation wall [E9].
+- In the same detail, each masonry wall is at least 10 cm thick and built to the acoustic specification [E9].
 
-**Code or planning requirement (Holon acoustic report, Hagaonim 6-8):**
-- **Infrastructure and commercial noise:** The plan's noise section requires an acoustic opinion. It must assess noise from infrastructure systems, including electromechanical systems, and from commercial uses. The criteria are the 1990 noise-nuisance regulations (התש"ן-1990) [E4].
-- **Aircraft noise:** Building in the מר"מ 1 zone must follow the acoustic requirements in chapter ז' (פרק ז') of תמא/2/4 [E4]. An acoustic consultant sets the protection details at the building-permit stage, covering roofs, walls, windows and doors [E4]. The page's map shows the project area at noise level 60 [E3].
+**Submission requirement (fire doors)**
+- The sheets for fire doors מ- 8 and מ-15 require the manufacturer to submit production drawings for approval by the architect and the company before work starts [E11][E12].
+- Both sheets also list an automatic closing mechanism "according to standard" (לפי תקן) in the hardware row [E11][E12].
 
-**Shop drawings (aluminium and metalwork lists):**
-- The contractor must submit shop drawings for the company's approval before work starts [E7, E9].
-- For door מ-18, the manufacturer must also submit a production plan for approval by the architect and the company [E10].
+**Design-and-build requirement (pergola)**
+- Detail P6 says the contractor does the construction design after submitting architectural and foundation plans for written approval by the client's consultants [E3].
+
+Tell me which item and which kind of requirement you want, and I'll answer it directly.
 
 Sources:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series": "All units ship with low-E glass and a 20 year limited warranty."
-- [E2] catalog.pdf, p. 2, passage "Warranty": "Glass seal failure is covered for 20 years from date of purchase."
-- [E3] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, figure "מפת רעש מטוסים – אתר GIS של עיריית חולון (אזור רעש מטוסים 60 dB(A))" (read from page image, 3% of numbers match text layer): "רמת רעש"
-- [E4] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, figure "קטע מהוראות התב"ע – 5. מטרדי רעש" (read from page image, 17% of numbers match text layer): "תעשה בהתאם לדרישות האקוסטיות כמפורט בפרק ז' לתמא/2/4"
-- [E7] רשימת אלומיניום.pdf, p. 8, table "חלון קיפ פתיחה על ציר תחתון חדרי רחצה 90w/60h (מספר: א- 8)" (read from page image, 73% of numbers match text layer): "על הקבלן להגיש תוכניות ייצור (Shop Drawings) לאישור החברה לפני תחילת ביצוע"
-- [E9] רשימת מסגרות.pdf, p. 17, table "Door specification schedule (מ-18)" (read from page image, 100% of numbers match text layer)
-- [E10] רשימת מסגרות.pdf, p. 17, table "Door specification schedule (מ-18)" (read from page image, 100% of numbers match text layer): "על היצרן להגיש תכנית ייצור לאישור האדריכל והחברה לפני תחילת הביצוע"
+- [E3] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image): ""תכנון ביצוע" ע"י הקבלן, לאחר הגשת תכניות אדריכליות"
+- [E6] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, page "Page 10: 3.2 מקורות הרעש בסביבת הפרויקט המתוכנן" (read from page image): "ע"פ דרישות התב"ע יש לבצע בניה אקוסטית בתחום מר"מ 1"
+- [E9] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 14, page "Page 14" (read from page image): "אין לעגן צנרת ניקוז לקיר הפרדה"
+- [E11] רשימת מסגרות.pdf, p. 8, page "Page 8" (read from page image): "על היצרן להגיש תכנית ייצור לאישור האדריכל והחברה לפני תחילת הביצוע"
+- [E12] רשימת מסגרות.pdf, p. 14, page "Page 14" (read from page image)
 
 Claim check:
-- [verified] Casement Window Series units ship with low-E glass and a 20 year limited warranty.
-- [verified] Glass seal failure is covered for 20 years from date of purchase.
-- [verified] Installation is to follow the installation guide; no steps are given in the evidence.
-- [NOT VERIFIED] Building in the מר"מ 1 zone must follow the acoustic requirements in chapter ז' of תמא/2/4. (value 2/4 does not appear in cited evidence)
-- [verified] Acoustic protection details, including roofs, walls, windows and doors, are set at the building-permit stage by an acoustic consultant.
-- [verified] An acoustic opinion is required to assess noise from infrastructure systems, judged against the 1990 noise-nuisance regulations.
-- [NOT VERIFIED] The GIS map shows the project area at noise level 60. (quote not found in cited evidence: "60")
-- [verified] The contractor must submit shop drawings for the company's approval before work starts.
-- [verified] For door מ-18, the manufacturer must submit a production plan for approval by the architect and the company before work starts.
+- [NOT VERIFIED] The acoustic report states that, under the zoning plan (תב"ע), acoustic construction is required in the מר"מ 1 zone, per the acoustic requirements of chapter ז' of תמא/2/4. (value 2/4 does not appear in cited evidence)
+- [verified] Detail 2.11 states that drain piping must not be anchored to the separation wall.
+- [verified] In detail 2.11, each masonry wall is built to the acoustic specification and is at least 10 cm thick.
+- [verified] The fire-door sheets מ- 8 and מ-15 require the manufacturer to submit production drawings for approval by the architect and the company before work starts, and list an automatic closing mechanism according to standard.
+- [verified] Pergola detail P6 says the contractor does the construction design after submitting architectural and foundation plans for written approval by the client's consultants.
 
 Missing or unclear:
-- The question is an unfilled template placeholder, so it does not ask about a specific requirement.
-- The installation guide referenced by catalog.pdf is not in the evidence, so no installation steps are available.
-- Could not verify: "Building in the מר"מ 1 zone must follow the acoustic requirements in chapter ז' of תמא/2/4." (value 2/4 does not appear in cited evidence)
-- Could not verify: "The GIS map shows the project area at noise level 60." (quote not found in cited evidence: "60")
+- The question is an unfilled template placeholder, so it names no specific item, document or requirement.
+- None of the provided pages gives a warranty term.
+- Could not verify: "The acoustic report states that, under the zoning plan (תב"ע), acoustic construction is required in the מר"מ 1 zone, per the acoustic requirements of chapter ז' of תמא/2/4." (value 2/4 does not appear in cited evidence)
 
 Entries checked:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series"
-- [E2] catalog.pdf, p. 2, passage "Warranty"
-- [E3] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, figure "מפת רעש מטוסים – אתר GIS של עיריית חולון (אזור רעש מטוסים 60 dB(A))" (read from page image, 3% of numbers match text layer)
-- [E4] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, figure "קטע מהוראות התב"ע – 5. מטרדי רעש" (read from page image, 17% of numbers match text layer)
-- [E7] רשימת אלומיניום.pdf, p. 8, table "חלון קיפ פתיחה על ציר תחתון חדרי רחצה 90w/60h (מספר: א- 8)" (read from page image, 73% of numbers match text layer)
-- [E9] רשימת מסגרות.pdf, p. 17, table "Door specification schedule (מ-18)" (read from page image, 100% of numbers match text layer)
-- [E10] רשימת מסגרות.pdf, p. 17, table "Door specification schedule (מ-18)" (read from page image, 100% of numbers match text layer)
+- [E1] pratim reshima merg.pdf, p. 2, page "Page 2" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 6, page "Page 6" (read from page image)
+- [E3] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image)
+- [E4] pratim reshima merg.pdf, p. 8, page "Page 8" (read from page image)
+- [E5] pratim reshima merg.pdf, p. 9, page "Page 9" (read from page image)
+- [E6] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 10, page "Page 10: 3.2 מקורות הרעש בסביבת הפרויקט המתוכנן" (read from page image)
+- [E7] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, page "Page 18: 4.1.2.5 פתח כניסת האויר בפיתוח המגרשים והמרחק לדירה בקומת קרקע בבניין 8:" (read from page image)
+- [E8] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 20, page "Page 20: 4.1.3 גנרטור" (read from page image)
+- [E9] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 14, page "Page 14" (read from page image)
+- [E10] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 22, page "Page 22" (read from page image)
+- [E11] רשימת מסגרות.pdf, p. 8, page "Page 8" (read from page image)
+- [E12] רשימת מסגרות.pdf, p. 14, page "Page 14" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```
 
 ## cross-document
 
 ```text
 Q: REPLACE: ask something that needs two documents, for example a product size from the catalog and the matching installation clearance from the install guide
-Status: Partially answered
+Status: Not found in the documents
 
-Your question is still the unfilled template text ("REPLACE: ask something that needs two documents…"), so I can't answer a specific question. Taking the example literally — a product size from the catalog plus its installation clearance from the install guide — I can give the size but not the clearance, because no install guide is among the 7 documents.
+Your message is still the template placeholder ("REPLACE: ask something that needs two documents…"), so there's no actual question for me to answer. Please send the question you have in mind.
 
-Window sizes (catalog.pdf, Table 2) [E3]:
-- RAL-905: 35 1/2 in wide × 47 1/2 in high; rough opening 36 x 48 in
-- RAL-906: 41 1/2 in wide × 59 1/2 in high; rough opening 42 x 60 in
-- RAL-907: 47 1/2 in wide × 71 1/2 in high; the rough opening is shown as "-", so it isn't specified
+There's also a problem with the example in the template. None of the evidence I was given is an installation guide with clearance values. The pages come from these sources:
+- pratim reshima merg.pdf: landscape detail sheets, such as the grass paver [E1], path paving [E2], safety railing [E3], pergola [E4] and bench [E5].
+- כל הפריטים הגאונים 6-8, חולון.pdf: Razor Engineering's acoustic details [E6–E8].
+- רשימת אלומיניום.pdf: the aluminum window schedule, items א-1 [E9] and א-9 [E10].
+- רשימת מסגרות.pdf: the metalwork schedule, item מ-26 [E11].
+- רשימת נגרות.pdf: the carpentry schedule, item נ-2 [E12].
 
-Installation clearance: The catalog says to "Install per the instructions in the installation guide" [E1], but that guide isn't in this set of documents. No clearance values were found. The other documents are Hebrew project documents: aluminium, steelwork and carpentry schedules, an item list, an acoustic report, and a pergola product sheet (in pratim reshima merg.pdf). None of them give clearances for the catalog's windows.
+Here are questions these pages could answer:
+- "What are the opening size and quantity of window א-1?" [E9]
+- "What is box dimension A for a 4" sewage riser in detail 3.2, and how does it compare with detail 3.5?" [E7][E8]
+- "What are the opening size and hinges for carpentry door נ-2?" [E12]
 
-To get a real answer that uses two documents, replace the template with an actual question.
-
-Sources:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series": "Install per the instructions in the installation guide."
-- [E3] catalog.pdf, p. 1, table "Table 2 Window sizes": "RAL-905 | 35 1/2 in | 47 1/2 in | 36 x 48 in"
-
-Claim check:
-- [verified] RAL-905 is 35 1/2 in wide and 47 1/2 in high, with a rough opening of 36 x 48 in.
-- [verified] RAL-906 is 41 1/2 in wide and 59 1/2 in high, with a rough opening of 42 x 60 in.
-- [verified] RAL-907 is 47 1/2 in wide and 71 1/2 in high; its rough opening is not given.
-- [verified] The catalog refers installation to a separate installation guide.
+The last two examples each pull from separate pages or documents.
 
 Missing or unclear:
-- The question is an unfilled template, so no specific item or value was asked for.
-- The installation guide the catalog refers to is not among the 7 documents, so no installation clearances were found.
-- The rough opening for RAL-907 is not given (shown as '-').
+- The question is an unfilled template placeholder, so there's no concrete item or value to look up.
+- None of the evidence I was given is an installation guide with clearance values, so the template's example (catalog size plus install clearance) can't be answered from this evidence.
 
 Entries checked:
-- [E1] catalog.pdf, p. 1, passage "Casement Window Series"
-- [E2] catalog.pdf, p. 1, passage "Table 2 Window sizes"
-- [E3] catalog.pdf, p. 1, table "Table 2 Window sizes"
-- [E4] pratim reshima merg.pdf, p. 7, figure "פרגולה דגם טורונטו מרובעת מק"ט | 10-3424 (manufacturer product sheet)" (read from page image, 38% of numbers match text layer)
-- [E5] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 13, figure "4.1.1.2 קומה טיפוסית - מיקום המעבים והמרחק לבנין שכן:" (read from page image, 0% of numbers match text layer)
-- [E6] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, figure "Product photos – RDS round silencers (חנא)" (read from page image, 0% of numbers match text layer)
-- [E7] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 32, figure "ספף דלת אוטומטי" (read from page image)
-- [E8] רשימת אלומיניום.pdf, p. 1, figure "שרטוט ק.מ 1:50 – חלון הזזה ויטרינה דו כנפית" (read from page image, 100% of numbers match text layer)
-- [E9] רשימת אלומיניום.pdf, p. 8, table "חלון קיפ פתיחה על ציר תחתון חדרי רחצה 90w/60h (מספר: א- 8)" (read from page image, 73% of numbers match text layer)
-- [E10] רשימת מסגרות.pdf, p. 15, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer)
-- [E11] רשימת מסגרות.pdf, p. 16, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer)
-- [E12] רשימת נגרות.pdf, p. 1, table "Door specification" (read from page image, 100% of numbers match text layer)
+- [E1] pratim reshima merg.pdf, p. 3, page "Page 3" (read from page image)
+- [E2] pratim reshima merg.pdf, p. 4, page "Page 4" (read from page image)
+- [E3] pratim reshima merg.pdf, p. 6, page "Page 6" (read from page image)
+- [E4] pratim reshima merg.pdf, p. 7, page "Page 7" (read from page image)
+- [E5] pratim reshima merg.pdf, p. 11, page "Page 11" (read from page image)
+- [E6] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 16, page "Page 16" (read from page image)
+- [E7] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 18, page "Page 18" (read from page image)
+- [E8] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 21, page "Page 21" (read from page image)
+- [E9] רשימת אלומיניום.pdf, p. 1, page "Page 1 (א-1)" (read from page image)
+- [E10] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
+- [E11] רשימת מסגרות.pdf, p. 25, page "Page 25" (read from page image)
+- [E12] רשימת נגרות.pdf, p. 1, page "Page 1" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```
 
 ## conflict
@@ -338,47 +338,45 @@ Search notes:
 Q: REPLACE: ask for a value that two documents state differently, if one exists
 Status: Not found in the documents
 
-I found no value that two documents give differently. The question still reads as a template ("REPLACE: ask for a value…"), so I took it to mean: is there a value that two documents disagree on? In the excerpts I have, there isn't one.
+I couldn't find any value that two different documents state differently. Your question also looks like an unfilled template ("REPLACE: …"), so it doesn't name an item or value. I checked all the pages I was given instead.
 
-- **Aluminum list** (רשימת אלומיניום.pdf): a two-panel sliding window/vitrine marked 300 wide and 210 high [E10]. No other document gives a size for this item.
-- **Metalwork list** (רשימת מסגרות.pdf): a double-leaf steel service door marked 130 and 215 [E11]. This is a different item from the window, so the numbers don't contradict each other.
-- **Acoustic report**: the two distances in this report both come from the same document and measure different things, so they don't disagree:
-  - 67.4 m to the neighbouring building, measured from the air-conditioning condensers (outdoor units) on a typical floor [E4].
-  - About 14 between the roof smoke-release shafts. This label is only partly legible and both blocks were read from page images [E5].
-- **Other excerpts:** the joinery door details [E12], the silencer data tables [E6, E7] and the short text pieces from the other files [E1–E3, E8, E9] don't overlap with each other on any value.
+**What I checked.** The pages come from five documents: the aluminium list (items א-3, א-9, א-10, א-11 [E3–E6]), the metalwork list (מ-17, מ-18, מ-22, מ-23, מ-25 [E7–E11]), the carpentry list (נ-2 [E12]), the pergola area calculation [E1] and the acoustic report [E2]. No item number appears in more than one document, so I had nothing to compare across documents.
 
-To find a real disagreement, the question needs a specific item, such as one window, door or element code. I could then compare its entry across the item, aluminum, metalwork and joinery lists.
+**Mismatches inside a single page.** These aren't disagreements between two documents, but they're worth checking:
+- **Item א-11 (main glass entrance door):** the size is printed as 200w/225h, but the drawing marks the height as 224 [E6].
+- **Items א-9 and א-10:** the title says "חלון קיפ פתיחה על ציר תחתון חדרי רחצה" (bathroom tilt window on a bottom hinge). But the opening description says "חלון הזזה ויטרינה דו כנפית פתיחה כנף על כנף לפי ת"י" (two-leaf sliding glass window), and the location is "חלל ציבורי דירה מספר 8" for א-9 and "חלל ציבורי דירה מספר 9" for א-10 (shared space of apartment 8 or 9), not a bathroom [E4, E5].
+
+If you name a specific item and value, such as a size, quantity or finish, I can check it directly.
 
 Sources:
-- [E4] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 13, figure "4.1.1.2 קומה טיפוסית - מיקום המעבים והמרחק לבנין שכן:" (read from page image, 0% of numbers match text layer): "Callout: 67.4 m"
-- [E5] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 16, figure "4.1.2.3 תשריט מיקום פירי שחרור העשן בגג והמרחק בין הבנינים:" (read from page image, 0% of numbers match text layer): "starting with "~14""
-- [E10] רשימת אלומיניום.pdf, p. 1, figure "שרטוט ק.מ 1:50 – חלון הזזה ויטרינה דו כנפית" (read from page image, 100% of numbers match text layer): "Callout: 300"
-- [E11] רשימת מסגרות.pdf, p. 15, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer): "Callout: 130"
+- [E4] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image): "Row: Title | חלון קיפ פתיחה על ציר תחתון חדרי רחצה 200w/210h"
+- [E5] רשימת אלומיניום.pdf, p. 10, page "Page 10 (א-10)" (read from page image): "Row: Title | חלון קיפ פתיחה על ציר תחתון חדרי רחצה"
+- [E6] רשימת אלומיניום.pdf, p. 11, page "Page 11 (א-11)" (read from page image): "Row: פתח בניה | 200w/225h"
 
 Claim check:
-- [verified] The aluminum list drawing shows a two-panel sliding window/vitrine dimensioned 300 by 210.
-- [verified] The metalwork list drawing shows a double-leaf steel service door dimensioned 130 and 215, a different item from the aluminum window.
-- [verified] The acoustic report gives 67.4 m as the distance from the condensers to the neighbouring building on a typical floor.
-- [verified] The acoustic report's roof plan shows a distance between the smoke-release shafts that is only partly legible and starts with "~14". This is a different measurement from the condenser distance.
+- [NOT VERIFIED] Item א-11 lists its size and rough opening as 200w/225h, while its drawing marks the height as 224. (value 225 does not appear in cited evidence)
+- [verified] Item א-9's title says it is a bathroom tilt window on a bottom hinge, but its opening description says it is a two-leaf sliding glass window located in the shared space of apartment 8.
+- [verified] Item א-10's title says it is a bathroom tilt window on a bottom hinge, but its opening description says it is a two-leaf sliding glass window located in the shared space of apartment 9.
 
 Missing or unclear:
-- The question is an unfilled template and names no specific item or value.
-- No item in the provided evidence has a value stated in two different documents, so no cross-document disagreement could be found.
+- The question is an unfilled template and does not name an item or value.
+- No item number appears in more than one document in the pages provided, so no value could be compared across documents.
+- Could not verify: "Item א-11 lists its size and rough opening as 200w/225h, while its drawing marks the height as 224." (value 225 does not appear in cited evidence)
 
 Entries checked:
-- [E1] pratim reshima merg.pdf, p. 7, passage "1 | 2200ב+ודןג | ןבא .ק"
-- [E2] pratim reshima merg.pdf, p. 8, passage "ן-4"
-- [E3] pratim reshima merg.pdf, p. 8, passage "+ודןג | ןבא .ק"
-- [E4] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 13, figure "4.1.1.2 קומה טיפוסית - מיקום המעבים והמרחק לבנין שכן:" (read from page image, 0% of numbers match text layer)
-- [E5] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 16, figure "4.1.2.3 תשריט מיקום פירי שחרור העשן בגג והמרחק בין הבנינים:" (read from page image, 0% of numbers match text layer)
-- [E6] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, table "נתוני השתקה: — משתיק קול עגול דגם RDS" (read from page image, 0% of numbers match text layer)
-- [E7] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, table "נתוני השתקה: — משתיק קול עגול דגם RDS" (read from page image, 0% of numbers match text layer)
-- [E8] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 9, passage "2.ט3רפ"
-- [E9] כל הפריטים  הגאונים 6-8, חולון.pdf, p. 15, passage "2.1ט6רפ"
-- [E10] רשימת אלומיניום.pdf, p. 1, figure "שרטוט ק.מ 1:50 – חלון הזזה ויטרינה דו כנפית" (read from page image, 100% of numbers match text layer)
-- [E11] רשימת מסגרות.pdf, p. 15, figure "שרטוט ק.מ 1:50" (read from page image, 100% of numbers match text layer)
-- [E12] רשימת נגרות.pdf, p. 1, table "Door specification" (read from page image, 100% of numbers match text layer)
+- [E1] pratim reshima merg.pdf, p. 8, page "Page 8" (read from page image)
+- [E2] חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, p. 18, page "Page 18: 4.1.2.5 פתח כניסת האויר בפיתוח המגרשים והמרחק לדירה בקומת קרקע בבניין 8:" (read from page image)
+- [E3] רשימת אלומיניום.pdf, p. 3, page "Page 3 (א-3)" (read from page image)
+- [E4] רשימת אלומיניום.pdf, p. 9, page "Page 9 (א-9)" (read from page image)
+- [E5] רשימת אלומיניום.pdf, p. 10, page "Page 10 (א-10)" (read from page image)
+- [E6] רשימת אלומיניום.pdf, p. 11, page "Page 11 (א-11)" (read from page image)
+- [E7] רשימת מסגרות.pdf, p. 16, page "Page 16" (read from page image)
+- [E8] רשימת מסגרות.pdf, p. 17, page "Page 17" (read from page image)
+- [E9] רשימת מסגרות.pdf, p. 21, page "Page 21" (read from page image)
+- [E10] רשימת מסגרות.pdf, p. 22, page "Page 22" (read from page image)
+- [E11] רשימת מסגרות.pdf, p. 24, page "Page 24" (read from page image)
+- [E12] רשימת נגרות.pdf, p. 1, page "Page 1" (read from page image)
 
 Search notes:
-- Corpus: 7 document(s): catalog.pdf, pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
+- Corpus: 6 document(s): pratim reshima merg.pdf, חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf, כל הפריטים  הגאונים 6-8, חולון.pdf, רשימת אלומיניום.pdf, רשימת מסגרות.pdf, רשימת נגרות.pdf.
 ```

@@ -8,6 +8,7 @@ import {
   splitBlocks,
   type LineBlock,
 } from "../pdf/layout.js";
+import { numberedHeading, pageSections, sectionAfter, TOC_SECTION } from "../text/sections.js";
 import { buildPageChunk, pageItemId, withContextHeader } from "./page-chunk.js";
 import { containsNumber, extractIdentifiers, extractNumbers, normalizeForMatch } from "../text/identifiers.js";
 import type { Chunk, ExtractedPage, PageEnrichment, TextLine } from "../types.js";
@@ -16,24 +17,29 @@ interface ChunkInput {
   readonly doc: string;
   readonly page: ExtractedPage;
   readonly enrichment: PageEnrichment | null;
+  /** Section in force at the end of the previous page. */
+  readonly carriedSection?: string;
 }
 
-export function chunkPage({ doc, page, enrichment }: ChunkInput): Chunk[] {
+export function chunkPage({ doc, page, enrichment, carriedSection = "" }: ChunkInput): Chunk[] {
   const blocks = splitBlocks(page.lines);
   const body = bodyFontSize(page.lines);
+  const sections = pageSections(page.lines.map(lineText), carriedSection);
+  const starts = blocks.reduce<string[]>((acc, b, i) => [...acc, sectionAfter(b.lines.map(lineText), acc[i])], [carriedSection]);
   const visionTableText = (enrichment?.tables ?? []).map((t) => [...t.columns, ...t.rows.flat()].join(" ")).join("\n");
   const textChunks = blocks.flatMap((block, i) => {
     const context = nearestContext(blocks, i, body);
     if (block.kind === "table") {
       const coveredByVision = isCovered(block.lines.map(lineText).join(" "), visionTableText);
-      return coveredByVision ? [] : tableBlockChunks(doc, page.page, block.lines, context);
+      return coveredByVision ? [] : tableBlockChunks(doc, page.page, block.lines, context, starts[i]);
     }
-    return passageChunks(doc, page.page, block.lines, body, context);
+    return passageChunks(doc, page.page, block.lines, body, context, starts[i]);
   });
-  const visionChunks = enrichment ? enrichmentChunks(doc, page, enrichment) : [];
-  const fragments = [...textChunks, ...visionChunks];
+  const visionChunks = enrichment ? enrichmentChunks(doc, page, enrichment, sections.last) : [];
+  const fragments = [...textChunks, ...visionChunks].map((c) => (sections.toc ? { ...c, section: TOC_SECTION } : c));
   const item = pageItemId(page.text);
-  const pageChunk = buildPageChunk(doc, page, fragments);
+  const pageSection = sections.toc ? TOC_SECTION : sections.headings.length > 0 ? sections.headings.join(" ; ") : sections.last;
+  const pageChunk = buildPageChunk(doc, page, fragments, pageSection);
   return [...(pageChunk ? [pageChunk] : []), ...fragments.map((c) => withContextHeader(c, item))];
 }
 
@@ -47,7 +53,7 @@ function isCovered(tableText: string, visionText: string): boolean {
 
 function nearestContext(blocks: readonly LineBlock[], index: number, body: number): string {
   const previous = blocks.slice(0, index).flatMap((b) => b.lines).reverse();
-  const hit = previous.find((l) => isCaption(lineText(l)) || isHeading(l, body));
+  const hit = previous.find((l) => isCaption(lineText(l)) || isHeading(l, body) || numberedHeading(lineText(l)) !== null);
   return hit ? lineText(hit) : "";
 }
 
@@ -57,18 +63,20 @@ function passageChunks(
   lines: readonly TextLine[],
   body: number,
   context: string,
+  section: string,
 ): Chunk[] {
-  const groups = lines.reduce<{ label: string; text: string }[]>((acc, line) => {
+  const groups = lines.reduce<{ label: string; text: string; section: string }[]>((acc, line) => {
     const text = lineText(line);
     const last = acc.at(-1);
-    const startsSection = isHeading(line, body) || isCaption(text);
+    const heading = numberedHeading(text);
+    const startsSection = heading !== null || isHeading(line, body) || isCaption(text);
     if (!last || startsSection || last.text.length + text.length > PASSAGE_MAX_CHARS) {
       const label = startsSection ? text : (last?.label ?? context);
-      return [...acc, { label, text }];
+      return [...acc, { label, text, section: heading ?? last?.section ?? section }];
     }
     return [...acc.slice(0, -1), { ...last, text: `${last.text}\n${text}` }];
   }, []);
-  return groups.map((g) => makeChunk(doc, page, "passage", g.label || `Page ${page}`, g.text));
+  return groups.map((g) => makeChunk(doc, page, "passage", g.label || `Page ${page}`, g.text, "text-layer", g.section));
 }
 
 function tableBlockChunks(
@@ -76,11 +84,12 @@ function tableBlockChunks(
   page: number,
   lines: readonly TextLine[],
   caption: string,
+  section: string,
 ): Chunk[] {
   const [headerLine, ...rowLines] = lines;
   const rows = rowLines.map((l) => alignToHeader(headerLine, l));
   const label = caption || `Table on page ${page}`;
-  return tableChunks(doc, page, label, headerLine.cells, rows, "", "text-layer", null);
+  return tableChunks(doc, page, label, headerLine.cells, rows, "", "text-layer", null, section);
 }
 
 function tableChunks(
@@ -92,6 +101,7 @@ function tableChunks(
   notes: string,
   method: Chunk["method"],
   agreement: number | null,
+  section: string,
 ): Chunk[] {
   const batches = Array.from({ length: Math.max(1, Math.ceil(rows.length / TABLE_ROWS_PER_CHUNK)) }, (_, i) =>
     rows.slice(i * TABLE_ROWS_PER_CHUNK, (i + 1) * TABLE_ROWS_PER_CHUNK),
@@ -105,16 +115,16 @@ function tableChunks(
     ]
       .filter(Boolean)
       .join("\n");
-    return { ...makeChunk(doc, page, "table", label, body, method), textAgreement: agreement };
+    return { ...makeChunk(doc, page, "table", label, body, method, section), textAgreement: agreement };
   });
 }
 
-function enrichmentChunks(doc: string, page: ExtractedPage, e: PageEnrichment): Chunk[] {
+function enrichmentChunks(doc: string, page: ExtractedPage, e: PageEnrichment, section: string): Chunk[] {
   const pageText = normalizeForMatch(page.text);
   const tables = e.tables.flatMap((t) => {
     const flat = [t.label, ...t.columns, ...t.rows.flat(), t.notes].join(" ");
     const agreement = numberAgreement(flat, pageText);
-    return tableChunks(doc, page.page, t.label, t.columns, t.rows, t.notes, "vision", agreement);
+    return tableChunks(doc, page.page, t.label, t.columns, t.rows, t.notes, "vision", agreement, section);
   });
   const figures = e.figures.map((f) => {
     const body = [
@@ -122,7 +132,7 @@ function enrichmentChunks(doc: string, page: ExtractedPage, e: PageEnrichment): 
       f.description,
       ...f.callouts.map((c) => `Callout: ${c}`),
     ].join("\n");
-    const chunk = makeChunk(doc, page.page, "figure", f.label, body, "vision");
+    const chunk = makeChunk(doc, page.page, "figure", f.label, body, "vision", section);
     return { ...chunk, textAgreement: numberAgreement(body, pageText) };
   });
   return [...tables, ...figures];
@@ -142,12 +152,14 @@ function makeChunk(
   label: string,
   content: string,
   method: Chunk["method"] = "text-layer",
+  section = "",
 ): Chunk {
   return {
     doc,
     page,
     kind,
     label: label.slice(0, 200),
+    section,
     content,
     method,
     identifiers: extractIdentifiers(content),

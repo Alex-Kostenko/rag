@@ -9,7 +9,7 @@ import { missingIdentifiers, reciprocalRankFusion, selectEvidence } from "../src
 import { evidence } from "./fixtures.js";
 
 const stored = (chunkId: number, doc: string, page = 1, identifiers: string[] = []): StoredChunk => ({
-  chunkId, doc, page, kind: "passage", label: "L", content: "c", method: "text-layer", identifiers, textAgreement: null,
+  chunkId, doc, page, kind: "passage", label: "L", section: "", content: "c", method: "text-layer", identifiers, textAgreement: null,
 });
 const hit = (chunk: StoredChunk): ScoredChunk => ({ chunk, score: 1 });
 
@@ -54,7 +54,8 @@ describe("prompt", () => {
 
 describe("config", () => {
   it("applies defaults and rejects invalid values", () => {
-    assert.equal(loadConfig({}).TOP_K, 12);
+    assert.equal(loadConfig({}).TOP_K, 10);
+    assert.equal(loadConfig({}).CANDIDATES, 25);
     assert.throws(() => loadConfig({ TOP_K: "0" }), /Invalid configuration/);
   });
 });

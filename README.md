@@ -77,8 +77,10 @@ Every claim is checked without a model after the answer is drafted: the quote mu
 | `FALLBACK_MODEL` | empty | Optional `--fallback-model` |
 | `QA_MODEL` / `ENRICH_MODEL` | `claude-opus-5-5` | Models for answering and for reading tables and drawings (any `--model` value, aliases like `sonnet` work) |
 | `QA_EFFORT` / `ENRICH_EFFORT` | `high` / `medium` | Reasoning effort |
-| `EMBED_MODEL` | `Xenova/bge-small-en-v1.5` | Local embedding model (384 dimensions) |
-| `TOP_K` / `MAX_PER_DOC` | `12` / `6` | Evidence blocks per question, and the most from one document |
+| `EMBED_MODEL` | `Xenova/multilingual-e5-small` | Local multilingual embedding model (384 dimensions); changing it re-indexes on the next `npm run ingest` |
+| `RERANK_MODEL` | `Xenova/bge-reranker-base` | Local cross-encoder that reorders the candidates; empty disables reranking |
+| `CANDIDATES` | `25` | Fused hybrid-search hits handed to the reranker |
+| `TOP_K` / `MAX_PER_DOC` | `10` / `6` | Evidence blocks per question, and the most from one document |
 
 Each model call is one `claude -p` process with `--json-schema` for validated structured output, `--system-prompt` replacing the default prompt, `--setting-sources ""` and `--disable-slash-commands` so user hooks, skills and project instructions do not leak in, and `--no-session-persistence` so nothing is written to the session history. Answer calls run with no tools. Vision calls get only the `Read` tool, limited to a temporary directory holding the one-page PDF being read. Set `FALLBACK_MODEL` (for example `sonnet`) to pass `--fallback-model`. Vision extraction results are cached in `.cache/` by file hash, page and model.
 

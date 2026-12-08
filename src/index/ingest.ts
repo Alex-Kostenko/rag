@@ -1,11 +1,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Config } from "../config.js";
+import { INDEX_VERSION, type Config } from "../config.js";
 import { log } from "../log.js";
 import { enrichPage, needsVision, type EnrichMode } from "../pdf/enrich.js";
 import { extractPdf } from "../pdf/extract.js";
 import { loadPdf, singlePagePdf } from "../pdf/split.js";
 import type { Chunk, ExtractedDocument, PageEnrichment } from "../types.js";
+import { lineText } from "../pdf/layout.js";
+import { pageSections } from "../text/sections.js";
 import { chunkPage } from "./chunker.js";
 import type { Embedder } from "./embedder.js";
 import type { ChunkStore } from "./store.js";
@@ -35,20 +37,19 @@ export async function ingestFile(
 ): Promise<IngestSummary> {
   const extracted = await extractPdf(path);
   const known = await deps.store.documentHash(extracted.doc);
-  if (!options.force && known === extracted.sha256) {
+  const fingerprint = `${extracted.sha256}|${deps.config.EMBED_MODEL}|v${INDEX_VERSION}`;
+  if (!options.force && known === fingerprint) {
     return { doc: extracted.doc, status: "unchanged", chunks: 0, visionPages: 0, warnings: [] };
   }
   const { enrichments, warnings } = await enrichDocument(path, extracted, deps.config, options.mode);
-  const chunks: Chunk[] = extracted.pages.flatMap((page) =>
-    chunkPage({ doc: extracted.doc, page, enrichment: enrichments.get(page.page) ?? null }),
-  );
+  const chunks = chunkDocument(extracted, enrichments);
   const emptyPages = extracted.pages.filter((p) => p.text.length === 0 && !enrichments.has(p.page));
   const allWarnings = [
     ...warnings,
     ...emptyPages.map((p) => `page ${p.page}: no text layer and no vision extraction (scanned page?)`),
   ];
   if (chunks.length === 0) throw new Error("no text or vision content could be extracted");
-  const storedHash = warnings.length > 0 ? `${extracted.sha256}:incomplete` : extracted.sha256;
+  const storedHash = warnings.length > 0 ? `${fingerprint}:incomplete` : fingerprint;
   const vectors = await deps.embedder.embedPassages(chunks.map((c) => `${c.label}\n${c.content}`));
   await deps.store.replaceDocument(
     { doc: extracted.doc, sha256: storedHash, pageCount: extracted.pageCount },
@@ -62,6 +63,18 @@ export async function ingestFile(
     visionPages: enrichments.size,
     warnings: allWarnings,
   };
+}
+
+/** Pages are chunked in order so a section heading carries over to the pages that continue it. */
+function chunkDocument(extracted: ExtractedDocument, enrichments: ReadonlyMap<number, PageEnrichment>): Chunk[] {
+  const { chunks } = extracted.pages.reduce<{ chunks: Chunk[]; carried: string }>(
+    (acc, page) => ({
+      chunks: [...acc.chunks, ...chunkPage({ doc: extracted.doc, page, enrichment: enrichments.get(page.page) ?? null, carriedSection: acc.carried })],
+      carried: pageSections(page.lines.map(lineText), acc.carried).carry,
+    }),
+    { chunks: [], carried: "" },
+  );
+  return chunks;
 }
 
 async function enrichDocument(

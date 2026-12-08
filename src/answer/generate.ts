@@ -2,6 +2,7 @@ import { cliSettings, type Config } from "../config.js";
 import type { Embedder } from "../index/embedder.js";
 import type { ChunkStore } from "../index/store.js";
 import { runClaude } from "../llm/cli.js";
+import type { Reranker } from "../retrieval/rerank.js";
 import { retrieve } from "../retrieval/retrieve.js";
 import type { Evidence } from "../types.js";
 import { buildUserMessage, searchNotes, SYSTEM_PROMPT } from "./prompt.js";
@@ -24,7 +25,7 @@ export function validateQuestion(question: string): string {
 
 export async function ask(
   rawQuestion: string,
-  deps: { store: ChunkStore; embedder: Embedder; config: Config },
+  deps: { store: ChunkStore; embedder: Embedder; config: Config; reranker?: Reranker | null },
 ): Promise<AskResult> {
   const question = validateQuestion(rawQuestion);
   const corpus = await deps.store.listDocuments();

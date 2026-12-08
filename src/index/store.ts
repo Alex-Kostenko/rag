@@ -1,6 +1,7 @@
 import pg from "pg";
 import { EMBED_DIM } from "../config.js";
 import type { Chunk } from "../types.js";
+import { keywordTerms } from "../text/hebrew-terms.js";
 import { toPgVector } from "./embedder.js";
 
 export interface StoredChunk extends Chunk {
@@ -18,6 +19,7 @@ interface ChunkRow {
   page: number;
   kind: Chunk["kind"];
   label: string;
+  section: string;
   content: string;
   method: Chunk["method"];
   identifiers: string[];
@@ -25,7 +27,7 @@ interface ChunkRow {
   score: number;
 }
 
-const SELECT_COLUMNS = "id, doc, page, kind, label, content, method, identifiers, text_agreement";
+const SELECT_COLUMNS = "id, doc, page, kind, label, section, content, method, identifiers, text_agreement";
 
 export class ChunkStore {
   constructor(private readonly pool: pg.Pool) {}
@@ -52,6 +54,7 @@ export class ChunkStore {
         page int NOT NULL,
         kind text NOT NULL,
         label text NOT NULL,
+        section text NOT NULL DEFAULT '',
         content text NOT NULL,
         method text NOT NULL,
         identifiers text[] NOT NULL DEFAULT '{}',
@@ -59,6 +62,7 @@ export class ChunkStore {
         tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', label || ' ' || content)) STORED,
         embedding vector(${EMBED_DIM}) NOT NULL
       )`);
+    await this.pool.query("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS section text NOT NULL DEFAULT ''");
     await this.pool.query("CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops)");
     await this.pool.query("CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv)");
     await this.pool.query("CREATE INDEX IF NOT EXISTS chunks_ids_idx ON chunks USING gin (identifiers)");
@@ -95,9 +99,9 @@ export class ChunkStore {
       ]);
       for (const [i, c] of chunks.entries()) {
         await client.query(
-          `INSERT INTO chunks (doc, page, kind, label, content, method, identifiers, text_agreement, embedding)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::vector)`,
-          [c.doc, c.page, c.kind, c.label, c.content, c.method, c.identifiers, c.textAgreement, toPgVector(vectors[i])],
+          `INSERT INTO chunks (doc, page, kind, label, section, content, method, identifiers, text_agreement, embedding)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::vector)`,
+          [c.doc, c.page, c.kind, c.label, c.section, c.content, c.method, c.identifiers, c.textAgreement, toPgVector(vectors[i])],
         );
       }
       await client.query("COMMIT");
@@ -118,13 +122,17 @@ export class ChunkStore {
     return rows.map(toScored);
   }
 
+  /** Any-term match: Latin words through the english config, Hebrew words with their prefix forms. */
   async keywordSearch(question: string, limit: number): Promise<ScoredChunk[]> {
+    const { latin, hebrew } = keywordTerms(question);
     const { rows } = await this.pool.query<ChunkRow>(
       `SELECT ${SELECT_COLUMNS}, ts_rank_cd(tsv, q) AS score
          FROM chunks,
-              to_tsquery('simple', replace(plainto_tsquery('english', $1)::text, ' & ', ' | ')) q
-        WHERE tsv @@ q ORDER BY score DESC LIMIT $2`,
-      [question, limit],
+              to_tsquery('simple', concat_ws(' | ',
+                nullif(replace(plainto_tsquery('english', $1)::text, ' & ', ' | '), ''),
+                nullif($2, ''))) q
+        WHERE tsv @@ q ORDER BY score DESC LIMIT $3`,
+      [latin, hebrew.map((t) => `'${t}'`).join(" | "), limit],
     );
     return rows.map(toScored);
   }
@@ -177,6 +185,7 @@ function toScored(row: ChunkRow): ScoredChunk {
       page: row.page,
       kind: row.kind,
       label: row.label,
+      section: row.section,
       content: row.content,
       method: row.method,
       identifiers: row.identifiers,

@@ -89,7 +89,7 @@ describe("page-level chunk", () => {
 
   it("carries vision-extracted tables and figures into the page chunk", () => {
     const vision: Chunk = {
-      doc: "a.pdf", page: 5, kind: "table", label: "T", content: "Row: 24 | 50w/80h", method: "vision",
+      doc: "a.pdf", page: 5, kind: "table", label: "T", section: "", content: "Row: 24 | 50w/80h", method: "vision",
       identifiers: [], textAgreement: 0.9,
     };
     const chunk = buildPageChunk("a.pdf", page(text), [vision]);
@@ -108,7 +108,7 @@ describe("page-level chunk", () => {
 
 describe("parent-document promotion", () => {
   const stored = (chunkId: number, kind: StoredChunk["kind"], pageNo = 5): StoredChunk => ({
-    chunkId, doc: "a.pdf", page: pageNo, kind, label: "L", content: "c", method: "text-layer", identifiers: [], textAgreement: null,
+    chunkId, doc: "a.pdf", page: pageNo, kind, label: "L", section: "", content: "c", method: "text-layer", identifiers: [], textAgreement: null,
   });
 
   it("replaces fragments by their page chunk and sums their scores", () => {
