@@ -109,14 +109,16 @@ cp /path/to/your/*.pdf pdfs/
 ## 8. Ingest
 
 ```bash
-npm run ingest
+npm run ingest -- --vision all --force
 ```
+
+This is the recommended command. It runs vision extraction on every page and re-indexes everything, which gives the most accurate results, including scanned pages with no text layer. Plain `npm run ingest` only sends flagged pages to vision and can miss tables or scanned pages.
 
 First run is slow:
 
 - Downloads the embedding and reranker models (one time).
 - Calls `claude` to read tables and drawings page by page (vision extraction). Results are cached in `.cache/` by file hash, so reruns are fast.
-- Unchanged PDFs are skipped on later runs.
+- Plain `npm run ingest` skips unchanged PDFs; `--force` re-indexes them (vision results still come from the `.cache/`).
 
 Quick, offline alternative (text layer only, no `claude` calls, misses drawings):
 

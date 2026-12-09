@@ -21,7 +21,7 @@ cp .env.example .env                      # database port is DB_PORT (5544), set
 docker compose up -d
 
 cp /path/to/the/six/*.pdf pdfs/
-npm run ingest                            # text layer + vision extraction for tables and drawings
+npm run ingest -- --vision all --force    # recommended: vision extraction on every page (tables, drawings, scanned pages)
 npm run ask -- "What rough opening is required for window model RAL-905?"
 ```
 
@@ -31,9 +31,9 @@ npm run ask -- "What rough opening is required for window model RAL-905?"
 
 | Command | What it does |
 | --- | --- |
-| `npm run ingest` | Index every PDF in `pdfs/`. Unchanged files are skipped. |
+| `npm run ingest -- --vision all --force` | **Recommended.** Vision extraction on every page, re-index everything. Most accurate results, including scanned pages without a text layer. Slower, calls `claude`. |
+| `npm run ingest` | Index every PDF in `pdfs/`, vision only on flagged pages. Unchanged files are skipped. Less accurate: can miss tables and scanned pages. |
 | `npm run ingest -- --vision none` | Text layer only, no `claude` calls (fast, misses drawings). |
-| `npm run ingest -- --vision all --force` | Vision extraction on every page, re-index everything. |
 | `npm run ask -- "question"` | Answer with citations. |
 | `npm run ask -- --evidence "question"` | Also list the retrieved evidence blocks and scores. |
 | `npm run ask -- --json "question"` | Machine-readable answer. |
