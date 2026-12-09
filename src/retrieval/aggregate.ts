@@ -5,7 +5,10 @@ import type { Scored } from "./rerank.js";
 const AGGREGATION_RE =
   /סך\s+(?:כל|הכל)|בסך\s+הכל|סה["״']{1,2}כ|כמה\s+(?:יחידות|פריטים)|(?:את\s+)?כל\s+ה(?:פריטים|חלונות|דלתות|יחידות)|רשימ(?:ה|ת)\s+(?:של\s+)?כל|всього|скільки\s+всього|перелічи\s+вс[іе]|порахуй\s+вс[іе]|how many|in total|total number|list (?:all|every)/i;
 
-export const isAggregationQuery = (question: string): boolean => AGGREGATION_RE.test(question);
+/** A plural item noun ("the windows", "in the doors") asks about the whole set, not one card, so every page is needed. */
+const PLURAL_SET_RE = /(?:^|[\s"'(])[בלמו]?ה?(?:חלונות|דלתות)(?=[\s"'?.,;:)]|$)/;
+
+export const isAggregationQuery = (question: string): boolean => AGGREGATION_RE.test(question) || PLURAL_SET_RE.test(question);
 
 /** File-name words that say nothing about which document is meant. */
 const GENERIC_WORDS = new Set(["רשימת", "רשימה", "כל", "הפריטים", "פריטים", "פרטים", "חוות", "דעת"]);

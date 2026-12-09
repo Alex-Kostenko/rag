@@ -54,6 +54,14 @@ describe("aggregation routing", () => {
     assert.ok(!isAggregationQuery("מה גודל חלון א-5?"));
   });
 
+  it("treats a requirement asked about all items of a kind as a whole-document question", () => {
+    for (const q of ["איזה זיגוג נדרש בחלונות האלומיניום?", "באיזה גוון נצבעות הדלתות?", "מה החומר של דלתות הכניסה?"]) {
+      assert.ok(isAggregationQuery(q), q);
+    }
+    assert.ok(!isAggregationQuery("איזה זיגוג נדרש בחלון א-5?"));
+    assert.ok(!isAggregationQuery("מה עובי הדלת של הממ\"ד?"));
+  });
+
   it("picks the document the question names, ignoring generic words", () => {
     assert.deepEqual(matchDocuments("סך כל היחידות במפרט האלומיניום של מגידו", corpus), ["רשימת אלומיניום.pdf"]);
     assert.deepEqual(matchDocuments("כל הפריטים ברשימת המסגרות", corpus), ["רשימת מסגרות.pdf"]);
