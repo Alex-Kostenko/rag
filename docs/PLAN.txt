@@ -1,60 +1,49 @@
-IMPLEMENTATION AND EVALUATION PLAN
+Implementation and evaluation plan
 
-Team: 2 engineers (A, B), 4 weeks. Starting point: the working prototype in this repo (ingest, hybrid search, cited answers, verifier, eval runner).
-Rule: measure first. Every choice (model, vision on all pages or some, chunk size, search weights) is settled by a number on the gold set, not by trying a few questions.
+We’re splitting the work in half: the first engineer is responsible for “reading” the PDFs and the database, while the second is responsible for searching, generating responses, and performing quality checks.
 
+Week 1. Base system
 
-WHAT WE BUILD, WEEK BY WEEK
+- We read all 6 PDFs and save the text page by page. For each section, we note the document title and page number.
+- We extract tables separately, row by row, to ensure column names aren’t lost.
+- We perform a search by keywords and by question content
+- At the same time, one engineer compiles a set of test questions. This needs to be done right away so we have a benchmark.
 
-Week 1 - measurement
-  A: gold set of ~100 questions written with real users (estimators, installers). Each has expected status, expected document and page, and the facts the answer must contain. Mix: 40% table lookups, 15% diagrams, 15% prose, 10% needs two documents, 15% unanswerable (value missing, model does not exist, out of scope), 5% sources disagree. Two people label each item. Split 60 dev / 40 held-out test.
-  B: page-by-page audit of extraction (page image next to chunks). Count missed tables, broken rows, figures without a chunk, scanned pages. This sizes week 2.
-  Both: baseline run of the eval on the prototype.
+Week 2. Working on answers
 
-Week 2 - evidence quality
-  A: fix extraction failures found in the audit (tables across pages, multi-column pages, scanned pages). One regression test per failure class.
-  B: retrieval alone: is the right page in the evidence (recall@K)? Tune fusion weights, per-document cap, "answer needs the whole document" cases (totals, "all windows"). Add synonyms for domain terms.
-  Target: recall@K at least 95% on answerable dev questions.
-
-Week 3 - answer quality and cost
-  A: LLM judge, used only in evaluation: does each quote really support its claim? Calibrate on 100 human judgments; use it only if it agrees with humans at least 90%.
-  B: model and cost: Opus vs Sonnet vs Haiku for answers, vision on all pages vs flagged pages. Pick the cheapest setup that meets the release bar.
-  Both: minimal UI (web page or Slack) where each citation opens the PDF at the page with the quote highlighted.
-
-Week 4 - pilot and hardening
-  Pilot with 5-10 real users. Every answer has thumbs up/down and a "wrong citation" button; each flagged answer is reviewed and added to the gold set.
-  Logging (question, evidence, verifier result, latency, cost), re-index on file change, timeouts, rate limits.
-  Final run on the held-out test set, then the release decision.
-
-LEFT FOR LATER
-  Unit conversion and arithmetic across rows; follow-up questions in a chat; per-document access control; automatic "this document supersedes that one" detection; hundreds of documents; custom embeddings.
+- The model receives the extracted snippets and writes a short answer. Each statement includes a reference: document, page, table, or paragraph.
+- We add a rule: if there’s no answer in the text snippets, the system says “this isn’t in the documents” and shows exactly what it checked.
+- If the sources contradict each other, the system displays both values with references and doesn’t silently choose one over the other.
 
 
-HOW WE CHECK THE SYSTEM
+Week 3. We test and correct
 
-Accurate answers
-  Gold facts appear in the answer (automatic), plus a human review of a sample every week.
-Citations support the answer
-  Deterministic verifier: every quote must appear in the cited block and every number must match it. Reported as the share of claims that pass.
-  Judge check (week 3): does the quote support the claim's meaning, not only contain the words.
-  Source page recall and precision against the gold pages.
-Questions the PDFs cannot answer
-  Abstention recall: share of unanswerable questions that end as "not found".
-  False abstention: share of answerable questions wrongly ended as "not found".
-  Also tracked: "partial" (value missing in an existing entry) and "conflict" (both values and both sources shown).
-Two failures get a manual review and become regression items: a confident wrong value, and a citation that passes the verifier but is not the real source.
-
-Prototype baseline (first run, 30 questions over the real PDFs): 25 passed. No wrong facts. All 4 unanswerable questions were refused and the contradicting basement count was reported as a conflict. The 5 misses: 2 were mistakes in the gold set, 3 were an over-cautious "partial" (most often because only part of a document was retrieved), which week 2 addresses.
+- We run test questions, look for errors, and fix the most common ones.
 
 
-RELEASE BAR (held-out test set and pilot)
-  Confident wrong answers: 0 on the test set, at most 1% in the pilot
-  Claims passing citation verification: at least 98%
-  Claims a human or the calibrated judge agrees are supported: at least 95%
-  Source page recall: at least 90%
-  Abstention recall on unanswerable questions: at least 95%
-  False abstention on answerable questions: at most 10%
-  Conflict questions with both sources cited: at least 90%
-  Median answer time: under 15 seconds
-  Pilot: most users would use it instead of searching the PDFs by hand
-Why asymmetric: a wrong "not found" is annoying; a wrong value with a citation is dangerous because the citation makes people trust it.
+Week 4. Preparing for release
+
+- Testing with new questions we haven’t seen before.
+- Simple instructions, logs, and a backup plan in case something breaks.
+
+What we’re leaving for later
+
+- Understanding complex drawings and diagrams. At first, we’ll just use their captions and the accompanying text. We’ll add full “visualization” of the images later.
+- Low-quality scanned PDFs.
+- A beautiful interface.
+- Multilingual support
+- Users feedback
+
+How we check quality
+
+- A set of test questions (approximately 80–100), divided into groups
+- Check if the answer is correct. Let's compare it with the expected result.
+- When we encounter unanswered questions, we have to figure out whether the system refused to answer or simply made something up.
+- Every day, we run the entire suite of tests again to see if the new changes have broken anything.
+
+When to release
+
+- The accuracy of the answers must be >=95%
+- Quotes from the files are correct and corroborate the answers
+- The system does not generate an answer if there is no data in the files
+- All questions with conflicting data show both sources
