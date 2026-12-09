@@ -1,0 +1,60 @@
+IMPLEMENTATION AND EVALUATION PLAN
+
+Team: 2 engineers (A, B), 4 weeks. Starting point: the working prototype in this repo (ingest, hybrid search, cited answers, verifier, eval runner).
+Rule: measure first. Every choice (model, vision on all pages or some, chunk size, search weights) is settled by a number on the gold set, not by trying a few questions.
+
+
+WHAT WE BUILD, WEEK BY WEEK
+
+Week 1 - measurement
+  A: gold set of ~100 questions written with real users (estimators, installers). Each has expected status, expected document and page, and the facts the answer must contain. Mix: 40% table lookups, 15% diagrams, 15% prose, 10% needs two documents, 15% unanswerable (value missing, model does not exist, out of scope), 5% sources disagree. Two people label each item. Split 60 dev / 40 held-out test.
+  B: page-by-page audit of extraction (page image next to chunks). Count missed tables, broken rows, figures without a chunk, scanned pages. This sizes week 2.
+  Both: baseline run of the eval on the prototype.
+
+Week 2 - evidence quality
+  A: fix extraction failures found in the audit (tables across pages, multi-column pages, scanned pages). One regression test per failure class.
+  B: retrieval alone: is the right page in the evidence (recall@K)? Tune fusion weights, per-document cap, "answer needs the whole document" cases (totals, "all windows"). Add synonyms for domain terms.
+  Target: recall@K at least 95% on answerable dev questions.
+
+Week 3 - answer quality and cost
+  A: LLM judge, used only in evaluation: does each quote really support its claim? Calibrate on 100 human judgments; use it only if it agrees with humans at least 90%.
+  B: model and cost: Opus vs Sonnet vs Haiku for answers, vision on all pages vs flagged pages. Pick the cheapest setup that meets the release bar.
+  Both: minimal UI (web page or Slack) where each citation opens the PDF at the page with the quote highlighted.
+
+Week 4 - pilot and hardening
+  Pilot with 5-10 real users. Every answer has thumbs up/down and a "wrong citation" button; each flagged answer is reviewed and added to the gold set.
+  Logging (question, evidence, verifier result, latency, cost), re-index on file change, timeouts, rate limits.
+  Final run on the held-out test set, then the release decision.
+
+LEFT FOR LATER
+  Unit conversion and arithmetic across rows; follow-up questions in a chat; per-document access control; automatic "this document supersedes that one" detection; hundreds of documents; custom embeddings.
+
+
+HOW WE CHECK THE SYSTEM
+
+Accurate answers
+  Gold facts appear in the answer (automatic), plus a human review of a sample every week.
+Citations support the answer
+  Deterministic verifier: every quote must appear in the cited block and every number must match it. Reported as the share of claims that pass.
+  Judge check (week 3): does the quote support the claim's meaning, not only contain the words.
+  Source page recall and precision against the gold pages.
+Questions the PDFs cannot answer
+  Abstention recall: share of unanswerable questions that end as "not found".
+  False abstention: share of answerable questions wrongly ended as "not found".
+  Also tracked: "partial" (value missing in an existing entry) and "conflict" (both values and both sources shown).
+Two failures get a manual review and become regression items: a confident wrong value, and a citation that passes the verifier but is not the real source.
+
+Prototype baseline (first run, 30 questions over the real PDFs): 25 passed. No wrong facts. All 4 unanswerable questions were refused and the contradicting basement count was reported as a conflict. The 5 misses: 2 were mistakes in the gold set, 3 were an over-cautious "partial" (most often because only part of a document was retrieved), which week 2 addresses.
+
+
+RELEASE BAR (held-out test set and pilot)
+  Confident wrong answers: 0 on the test set, at most 1% in the pilot
+  Claims passing citation verification: at least 98%
+  Claims a human or the calibrated judge agrees are supported: at least 95%
+  Source page recall: at least 90%
+  Abstention recall on unanswerable questions: at least 95%
+  False abstention on answerable questions: at most 10%
+  Conflict questions with both sources cited: at least 90%
+  Median answer time: under 15 seconds
+  Pilot: most users would use it instead of searching the PDFs by hand
+Why asymmetric: a wrong "not found" is annoying; a wrong value with a citation is dangerous because the citation makes people trust it.

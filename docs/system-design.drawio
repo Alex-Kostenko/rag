@@ -1,0 +1,186 @@
+<mxfile host="65bd71144e">
+    <diagram id="pdfqa" name="System design">
+        <mxGraphModel dx="1510" dy="707" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="n2" value="Design: question answering over PDFs with verifiable citations" style="text;html=1;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;;fontColor=#000000;fillColor=#FFFFFF;rounded=1;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="10" width="1560" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="n3" value="1. INGEST  (offline, once per PDF version, cached by file hash)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;arcSize=3;fillColor=#f5f9ff;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="60" width="1560" height="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" value="PDF files" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="150" width="110" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="n5" value="pdf.js text layer + layout&lt;br&gt;lines, cells, headings, captions" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="140" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="n6" value="Table, drawing, image or little text on page?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="415" y="125" width="190" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n7" value="&lt;b&gt;Vision&lt;/b&gt;: page image read by Claude&lt;br&gt;tables as rows, figures with description and callouts" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="135" width="230" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="n8" value="Cross-check every number against the text layer; store match rate" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="270" width="230" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="n9" value="Text-layer passages and table rows&lt;br&gt;(exact text for quotes)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="415" y="320" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="n10" value="&lt;b&gt;Chunker + indexer&lt;/b&gt;&lt;br&gt;passages, table rows with header, figures; tagged doc / page / label&lt;br&gt;model-code identifiers, per-file summary&lt;br&gt;local embeddings (multilingual-e5-small)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="970" y="120" width="240" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="n11" value="&lt;b&gt;Postgres + pgvector&lt;/b&gt;&lt;br&gt;vector, full-text and identifier indexes" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1240" y="130" width="230" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="n12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n4" target="n5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n5" target="n6" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n14" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n6" target="n7" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n15" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n6" target="n9" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n7" target="n8" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n8" target="n10" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n9" target="n10" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n10" target="n11" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n20" value="2. ANSWER  (per question)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;arcSize=3;fillColor=#f6fbf5;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="420" width="1560" height="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="n21" value="Question" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="520" width="110" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="n22" value="&lt;b&gt;Hybrid search&lt;/b&gt; (parallel)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#82b366;verticalAlign=top;dashed=1;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="185" y="450" width="190" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="n23" value="Vector search&lt;br&gt;paraphrases" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="n22" vertex="1">
+                    <mxGeometry x="10" y="35" width="170" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="n24" value="Full-text search&lt;br&gt;exact words" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="n22" vertex="1">
+                    <mxGeometry x="10" y="90" width="170" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="n25" value="Identifier lookup&lt;br&gt;RAL-905 = ral905" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="n22" vertex="1">
+                    <mxGeometry x="10" y="145" width="170" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="n26" value="Reciprocal rank fusion" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="405" y="515" width="130" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="n27" value="Cross-encoder rerank, promote hits to whole pages, per-document cap" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="565" y="500" width="190" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="n28" value="Totals and 'all windows' questions: send the whole small document + its summary" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#82b366;dashed=1;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="565" y="630" width="190" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="n29" value="Evidence blocks E1..En&lt;br&gt;+ search notes&lt;br&gt;e.g. 'RAL-999 found nowhere'" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="790" y="500" width="190" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="n30" value="&lt;b&gt;Claude&lt;/b&gt; drafts structured answer&lt;br&gt;status, claims, evidence ids, verbatim quotes, gaps, conflicts" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1015" y="490" width="210" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n31" value="&lt;b&gt;Deterministic verifier&lt;/b&gt;&lt;br&gt;quote and every number must be in the cited block; unknown ids rejected" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="490" width="230" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n32" value="search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n11" target="n22" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1305" y="430"/>
+                            <mxPoint x="340" y="430"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n21" target="n22" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n22" target="n26" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n26" target="n27" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n27" target="n29" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n29" target="n30" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n30" target="n31" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n28" target="n29" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n27" target="n28" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="615"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n41" value="3. WHAT THE USER GETS  (status is decided by the verifier, never by the model alone)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;arcSize=3;fillColor=#fffdf5;strokeColor=#d6b656;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="770" width="1560" height="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="n42" value="Result type" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="810" width="170" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="n43" value="&lt;b&gt;ANSWERED&lt;/b&gt;&lt;br&gt;each claim cites document, page, table / figure / passage and a quote; vision values show the text-layer match rate" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="920" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n44" value="&lt;b&gt;PARTIAL&lt;/b&gt;&lt;br&gt;entry found but the value is not printed: says 'unspecified', lists the entries checked; also used when any claim fails verification" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="343" y="920" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n45" value="&lt;b&gt;NOT FOUND&lt;/b&gt;&lt;br&gt;identifier index proves the code is in no document; no near match is substituted; no general knowledge fills gaps" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="646" y="920" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n46" value="&lt;b&gt;CONFLICT&lt;/b&gt;&lt;br&gt;each value with its own citation; picks one only if a document says it supersedes the other" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="949" y="920" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n47" value="&lt;b&gt;UNVERIFIED / NO EVIDENCE&lt;/b&gt;&lt;br&gt;no claim passes the quote check: flagged; nothing retrieved: the model is not called at all" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;arcSize=12;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1252" y="920" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="n48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n31" target="n42" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1390" y="780"/>
+                            <mxPoint x="785" y="780"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n42" target="n43" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n42" target="n44" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n42" target="n45" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n42" target="n46" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n53" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=13;" parent="1" source="n42" target="n47" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n54" value="&lt;b&gt;How evidence is found&lt;/b&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Text&lt;/b&gt;: lines grouped into passages; headings and captions become labels, so a citation reads 'file, p. 12, passage Flashing the sill'.&lt;br&gt;• &lt;b&gt;Tables&lt;/b&gt;: rows chunked with their header row, empty cells kept aligned. Complex or scanned tables are read from the page image by Claude, kept only if they hold at least 80% of the text-layer numbers.&lt;br&gt;• &lt;b&gt;Diagrams&lt;/b&gt;: no text layer to search, so each figure becomes its own chunk (caption, description, every printed callout and dimension) from the same vision call.&lt;br&gt;• &lt;b&gt;Missing&lt;/b&gt;: identifier index and search notes tell the model what does not exist.&lt;br&gt;• &lt;b&gt;Disagreement&lt;/b&gt;: per-document cap keeps both sources in the evidence, so conflicts surface." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=10;arcSize=3;fillColor=#f5f9ff;strokeColor=#6c8ebf;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="1080" width="770" height="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="n55" value="&lt;b&gt;Main trade-offs&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Text layer first, vision only on flagged pages: cheap and exact, but routing can miss a table (&lt;i&gt;--vision all&lt;/i&gt; exists for small corpora).&lt;br&gt;• Own citation layer, not whole PDFs with built-in citations: works with row-level chunks, hybrid search and figure labels, but quote matching is string based and can reject a correct paraphrase.&lt;br&gt;• Deterministic verifier, not a second model: catches invented numbers for free, cannot judge whether a true quote supports the meaning (an LLM judge is used in evaluation only).&lt;br&gt;• Local embeddings and Postgres: no data leaves for indexing, one store for all indexes; weaker on jargon, needs a database.&lt;br&gt;• Strong model for answers and vision: best on dense tables, higher cost and latency per question." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=10;arcSize=3;fillColor=#fffdf5;strokeColor=#d6b656;;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="1080" width="770" height="290" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
