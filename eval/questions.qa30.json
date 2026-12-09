@@ -1,0 +1,447 @@
+[
+  {
+    "id": "generator-power",
+    "question": "מהו ההספק המשוער של הגנרטור בפרויקט הגאונים 6-8?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 19
+      }
+    ],
+    "must_include": [
+      "165"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "generator-noise",
+    "question": "מהו מפלס הרעש של הגנרטור לפני השתקה וממרחק כמה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 19
+      }
+    ],
+    "must_include": [
+      "100"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "generator-door",
+    "question": "איזו הנחתת רעש נדרשת מדלת חדר הגנרטור?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 19
+      }
+    ],
+    "must_include": [
+      "38"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "generator-note",
+    "question": "מהי הערת האקוסטיקאי לגבי חדר הגנרטור?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 19
+      }
+    ],
+    "must_include": [
+      "לא פתור"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ac-unit-noise",
+    "question": "עד איזו רמת רעש מאופיין מעבה מזגן בודד?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 12
+      }
+    ],
+    "must_include": [
+      "55"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ac-brand",
+    "question": "איזה סוג וחברה של מזגנים מתוכננים לדירות?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 12
+      }
+    ],
+    "must_include": [
+      "תדיראן"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pump-door",
+    "question": "איזה כושר בידוד נדרש מדלת חדר המשאבות?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 21
+      }
+    ],
+    "must_include": [
+      "30"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "transformer-owner",
+    "question": "של מי הבעלות על חדר הטרפו?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 23
+      }
+    ],
+    "must_include": [
+      "חברת חשמל"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "transformer-noise",
+    "question": "מהו הערך הצפוי מחוץ לחדר הטרפו במרחק 1 מטר?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 23
+      }
+    ],
+    "must_include": [
+      "55"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "construction-fence",
+    "question": "מהו הגובה המינימלי של גדר אתר הבנייה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 26
+      }
+    ],
+    "must_include": [
+      "3"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "construction-hours",
+    "question": "באילו שעות אסורות פעילויות רועשות באתר הבנייה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 26
+      }
+    ],
+    "must_include": [
+      "19",
+      "7"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "envelope-insulation",
+    "question": "איזה בידוד אקוסטי נדרש ממעטפת המבנים בגלל רעש תחבורה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 27
+      }
+    ],
+    "must_include": [
+      "30"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "plot-area",
+    "question": "מהו שטח המגרש בפרויקט?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 1
+      }
+    ],
+    "must_include": [
+      "2534"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "architect",
+    "question": "מי האדריכל ומי היזם של הפרויקט?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 1
+      }
+    ],
+    "must_include": [
+      "פריאון",
+      "אב"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "basement-count-conflict",
+    "question": "כמה קומות מרתף יש בפרויקט לפי חוות הדעת האקוסטית?",
+    "expected_status": "conflict",
+    "expected_sources": [
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 1
+      },
+      {
+        "doc": "חוות דעת סביבתית אקוסטית הגאונים 6-8, חולון.pdf",
+        "page": 3
+      }
+    ],
+    "must_include": [
+      "2",
+      "3"
+    ],
+    "notes": "p.1 says 2 basement floors, p.3 says 3"
+  },
+  {
+    "id": "al-kip-bath",
+    "question": "מהם מידות וכמות חלון הקיפ בחדרי הרחצה ושירותים (א-5)?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 5
+      }
+    ],
+    "must_include": [
+      "50",
+      "80",
+      "24"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "al-entry-door",
+    "question": "מהן מידות דלת הזכוכית של הכניסה הראשית?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 11
+      }
+    ],
+    "must_include": [
+      "200",
+      "225"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "al-glazing",
+    "question": "איזה זיגוג נדרש בחלונות האלומיניום?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 1
+      }
+    ],
+    "must_include": [
+      "4",
+      "6"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "al-color",
+    "question": "באיזה גוון RAL נצבעים חלונות האלומיניום?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 1
+      }
+    ],
+    "must_include": [
+      "9005"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "al-laundry",
+    "question": "מהם מידות וכמות החלונות בחדרי הכביסה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 6
+      }
+    ],
+    "must_include": [
+      "120",
+      "100",
+      "9"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "al-master-bedroom",
+    "question": "מהם מידות וכמות חלון ההזזה בחדרי שינה הורים?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת אלומיניום.pdf",
+        "page": 4
+      }
+    ],
+    "must_include": [
+      "200",
+      "100",
+      "9"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fr-mamad-door",
+    "question": "מהם מידות וכמות דלת הממ\"ד?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת מסגרות.pdf",
+        "page": 4
+      }
+    ],
+    "must_include": [
+      "80",
+      "200",
+      "7"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fr-fire-door-106",
+    "question": "מהי כמות ומהו עובי המשקוף של דלת אש 106/210?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת מסגרות.pdf",
+        "page": 6
+      }
+    ],
+    "must_include": [
+      "6",
+      "1.25"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fr-shaft-door-90",
+    "question": "מהן מידות וכמות דלת השירות לפיר אינסטלציה בלובי קומת קרקע?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת מסגרות.pdf",
+        "page": 18
+      }
+    ],
+    "must_include": [
+      "90",
+      "215",
+      "6"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ca-bath-door",
+    "question": "מהן מידות וכמות דלת הנגרות לחדרי רחצה פנימיים?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת נגרות.pdf",
+        "page": 1
+      }
+    ],
+    "must_include": [
+      "76",
+      "210",
+      "18"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ca-bedroom-door",
+    "question": "מהן מידות וכמות דלת הנגרות לחדרי שינה?",
+    "expected_status": "answered",
+    "expected_sources": [
+      {
+        "doc": "רשימת נגרות.pdf",
+        "page": 2
+      }
+    ],
+    "must_include": [
+      "86",
+      "51"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "nf-price",
+    "question": "מהו מחיר הדירה הממוצע בפרויקט?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": ""
+  },
+  {
+    "id": "nf-item",
+    "question": "מהם מידות החלון בפריט א-20 ברשימת האלומיניום?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": ""
+  },
+  {
+    "id": "nf-cost",
+    "question": "מה העלות הכוללת של הקמת הפרויקט בשקלים?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": ""
+  },
+  {
+    "id": "nf-elevators",
+    "question": "כמה מעליות יותקנו בכל בניין ומה דגם המעלית?",
+    "expected_status": "not_found",
+    "expected_sources": [],
+    "must_include": [],
+    "notes": ""
+  }
+]
